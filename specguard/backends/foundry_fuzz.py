@@ -1081,6 +1081,8 @@ contract Test_{clean_id} is Test {{
                 user_op_json=counterexample if isinstance(counterexample, dict) else {"raw_counterexample": str(counterexample)},
                 trace_events=decoded_logs if isinstance(decoded_logs, list) else [str(decoded_logs)],
                 is_valid=True,
+                expected_test_name=failing_name,
+                expected_assertion=str(reason),
             )
 
             match = re.search(r"test(?:Fuzz)?_obligation_([a-zA-Z0-9_\-]+)", failing_name)

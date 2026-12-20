@@ -200,7 +200,7 @@ def _collect_conditions_on_path(nodes: List[Node]) -> List[str]:
     """Collect branching conditions along the path."""
     conds = []
     for node in nodes:
-        if node.type in [NodeType.IF, NodeType.IF_LOOP]:
+        if node.type in [NodeType.IF, NodeType.IFLOOP]:
             conds.append(str(node).strip())
     return conds
 
@@ -324,15 +324,18 @@ def extract_target_decode_layout(contract: Contract) -> Optional[str]:
     """
     Structurally detect how a contract extracts target addresses from callData
     (e.g., raw leading 20 bytes `callData[:20]` vs ABI-encoded `execute` at `[16:36]`).
+    Reads node source_mapping content because Slither strips slice bounds in str(node).
     """
     for fn in getattr(contract, "functions", []):
         if getattr(fn, "contract_declarer", contract) != contract:
             continue
         for node in getattr(fn, "nodes", []):
-            s = str(node)
-            if re.search(r"bytes20\s*\(\s*\w+\s*\[\s*:?\s*20\s*\]\s*\)", s):
+            sm = getattr(node, "source_mapping", None)
+            raw = (getattr(sm, "content", "") or "") if sm else ""
+            combined = f"{raw}\n{node}"
+            if re.search(r"bytes20\s*\(\s*[A-Za-z0-9_.]+\s*\[\s*0?\s*:\s*20\s*\]\s*\)", combined):
                 return "raw20"
-            if re.search(r"bytes20\s*\(\s*\w+\s*\[\s*16\s*:\s*36\s*\]\s*\)", s):
+            if re.search(r"bytes20\s*\(\s*[A-Za-z0-9_.]+\s*\[\s*16\s*:\s*36\s*\]\s*\)", combined):
                 return "abi_execute"
     return None
 

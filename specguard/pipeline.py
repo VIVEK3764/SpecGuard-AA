@@ -156,7 +156,8 @@ class SpecGuardPipeline:
         final_reports: List[SecurityReport] = []
         for norm_prop, binding, witness in active_witnesses:
             is_valid_replay = self.reporter.check_witness(witness, facts)
-            print(f"      [CheckWitness] Replaying witness for {norm_prop.property_id}... Result: {'VERIFIED' if is_valid_replay else 'REJECTED'}")
+            status_str = "VERIFIED" if is_valid_replay else f"REJECTED ({self.reporter.last_replay_reason})"
+            print(f"      [CheckWitness] Replaying witness for {norm_prop.property_id}... Result: {status_str}")
             
             if is_valid_replay:
                 report = self.reporter.generate_report(norm_prop, binding, facts, witness)

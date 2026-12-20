@@ -155,10 +155,13 @@ contract Test_BundleDiff_{clean_id} is Test {{
         bytes32 sharedResource = keccak256("shared-resource-{clean_id}");
         PackedUserOperation[] memory bundle = new PackedUserOperation[]({bundle_size});
 
+        uint256 snap = vm.snapshotState();
         for (uint256 i = 0; i < BUNDLE_SIZE; i++) {{
             bundle[i] = _buildOp(address(senders[i]), 0, sharedResource);
-            // Step 1: Confirm isolated simulation (v0.7 simulateValidation reverts with ValidationResult)
+            // Step 1: Confirm isolated simulation in clean state (v0.7 simulateValidation
+            // mutates nonce/deposit state, so revert snapshot before handleOps!)
             try entryPoint.simulateValidation(bundle[i]) {{}} catch {{}}
+            vm.revertToState(snap);
         }}
 
         // Step 2: Capture EntryPoint deposit before executing the bundle (Paper §6)
@@ -178,8 +181,9 @@ contract Test_BundleDiff_{clean_id} is Test {{
         );
         uint256 successCount = 0;
         for (uint256 i = 0; i < logs.length; i++) {{
-            if (logs[i].topics[0] != eventSig) continue;
-            address emittedPaymaster = address(uint160(uint256(logs[i].topics[2])));
+            if (logs[i].topics.length < 4 || logs[i].topics[0] != eventSig) continue;
+            // topics[0]=eventSig, topics[1]=userOpHash, topics[2]=sender, topics[3]=paymaster
+            address emittedPaymaster = address(uint160(uint256(logs[i].topics[3])));
             if (emittedPaymaster != address(paymaster)) continue;
             (, bool success_, ,) = abi.decode(logs[i].data, (uint256, bool, uint256, uint256));
             if (success_) successCount++;
@@ -371,6 +375,8 @@ def _evaluate_json_results(
                 decoded_logs if isinstance(decoded_logs, list) else [str(decoded_logs)]
             ),
             is_valid=True,
+            expected_test_name=failing_name,
+            expected_assertion=str(reason),
         )
 
         match = re.search(r"test(?:Fuzz)?_obligation_([a-zA-Z0-9_\-]+)", failing_name)

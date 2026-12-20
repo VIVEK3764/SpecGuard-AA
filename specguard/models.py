@@ -219,6 +219,8 @@ class Witness(BaseModel):
     user_op_json: Dict[str, Any] = Field(default_factory=dict)
     trace_events: List[str] = Field(default_factory=list)
     is_valid: bool = True
+    expected_test_name: Optional[str] = None
+    expected_assertion: Optional[str] = None
 
 
 class ValidationResult(BaseModel):

@@ -24,7 +24,9 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
+import time
 import urllib.request
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
@@ -527,6 +529,168 @@ def _find_forge() -> Optional[str]:
     return shutil.which("forge")
 
 
+def _find_anvil() -> Optional[str]:
+    return shutil.which("anvil")
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def _rpc_call(rpc_url: str, method: str, params: List[Any], timeout: int = 30) -> Any:
+    payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode("utf-8")
+    req = urllib.request.Request(
+        rpc_url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    if "error" in body:
+        raise RuntimeError(f"{method} RPC error: {body['error']}")
+    return body.get("result")
+
+
+def _encode_validate_user_op_calldata(sender: str, is_paymaster: bool = False) -> str:
+    """
+    ABI-encode ERC-4337 v0.7 validateUserOp (0x19822f7c) or
+    validatePaymasterUserOp (0x52b7512c) with a minimal valid PackedUserOperation.
+    """
+    selector = "52b7512c" if is_paymaster else "19822f7c"
+    sender_word = sender.lower().replace("0x", "").rjust(64, "0")
+    zero_word = "0" * 64
+    # Top-level args: offset(op)=0x60, userOpHash=0, missingAccountFunds/maxCost=0
+    head = f"{'60'.rjust(64, '0')}{zero_word}{zero_word}"
+    # PackedUserOperation struct head (9 slots = 0x120 bytes):
+    # sender, nonce, offset(initCode), offset(callData), accountGasLimits,
+    # preVerificationGas, gasFees, offset(paymasterAndData), offset(signature)
+    struct_head = (
+        f"{sender_word}"
+        f"{zero_word}"
+        f"{'120'.rjust(64, '0')}"  # initCode at +0x120 (empty)
+        f"{'140'.rjust(64, '0')}"  # callData at +0x140 (empty)
+        f"{zero_word}"             # accountGasLimits
+        f"{zero_word}"             # preVerificationGas
+        f"{zero_word}"             # gasFees
+        f"{'160'.rjust(64, '0')}"  # paymasterAndData at +0x160 (empty)
+        f"{'180'.rjust(64, '0')}"  # signature at +0x180 (empty)
+    )
+    tail = zero_word * 4  # lengths of 4 empty bytes fields
+    return "0x" + selector + head + struct_head + tail
+
+
+def _run_ephemeral_anvil_trace(
+    facts: ContractFacts,
+    forge_path: str,
+    anvil_path: str,
+    entry_point_address: str,
+    owner_address: str,
+    is_paymaster: bool = False,
+    timeout: int = 60,
+) -> Tuple[List[TraceEvent], str]:
+    """
+    Compile target via `forge build`, spin up an ephemeral local Anvil node,
+    deploy the target contract with constructor args (entryPoint, owner), and
+    run `debug_traceCall` with ANVIL_ERC7562_JS_TRACER to capture real EVM
+    opcodes and storage-slot provenance at every call depth.
+    """
+    # 1. Build contract artifact
+    build_res = subprocess.run(
+        [forge_path, "build", "--skip", "test"],
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        cwd=os.path.abspath("."),
+        timeout=timeout,
+    )
+    if build_res.returncode != 0:
+        raise RuntimeError(f"forge build failed: {build_res.stderr[:500]}")
+
+    basename = os.path.basename(facts.source_path)
+    artifact_path = os.path.join("out", basename, f"{facts.contract_name}.json")
+    if not os.path.exists(artifact_path):
+        raise RuntimeError(f"Compiled artifact not found: {artifact_path}")
+
+    with open(artifact_path, "r", encoding="utf-8") as f:
+        artifact = json.load(f)
+    bytecode = artifact.get("bytecode", {}).get("object", "")
+    if not bytecode or bytecode == "0x":
+        raise RuntimeError(f"Empty bytecode in artifact: {artifact_path}")
+
+    # 2. Append ABI-encoded constructor args (address _entryPoint, address _owner)
+    ep_word = entry_point_address.lower().replace("0x", "").rjust(64, "0")
+    owner_word = owner_address.lower().replace("0x", "").rjust(64, "0")
+    deploy_data = bytecode + (ep_word + owner_word if len(facts.constructor_params) == 2 else "")
+
+    # 3. Start ephemeral Anvil node bound to 127.0.0.1
+    port = _free_port()
+    rpc_url = f"http://127.0.0.1:{port}"
+    proc = subprocess.Popen(
+        [anvil_path, "--host", "127.0.0.1", "--port", str(port), "--silent"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        # Wait for RPC readiness
+        accounts = None
+        deadline = time.time() + 10.0
+        while time.time() < deadline:
+            try:
+                accounts = _rpc_call(rpc_url, "eth_accounts", [], timeout=2)
+                if accounts:
+                    break
+            except Exception:
+                time.sleep(0.15)
+        if not accounts:
+            raise RuntimeError("Ephemeral anvil node did not become ready in time")
+
+        deployer = accounts[0]
+        # 4. Deploy target contract (poll briefly for receipt)
+        tx_hash = _rpc_call(
+            rpc_url,
+            "eth_sendTransaction",
+            [{"from": deployer, "data": deploy_data, "gas": "0x5b8d80"}],
+        )
+        receipt = None
+        rcpt_deadline = time.time() + 5.0
+        while time.time() < rcpt_deadline:
+            receipt = _rpc_call(rpc_url, "eth_getTransactionReceipt", [tx_hash])
+            if isinstance(receipt, dict) and receipt.get("contractAddress"):
+                break
+            time.sleep(0.05)
+        target_addr = receipt.get("contractAddress") if isinstance(receipt, dict) else None
+        if not target_addr:
+            raise RuntimeError(f"Contract deployment failed (tx={tx_hash}, receipt={receipt})")
+
+        # Fund EntryPoint & target for BALANCE/prefund opcodes
+        _rpc_call(rpc_url, "anvil_setBalance", [entry_point_address, "0x8ac7230489e80000"])
+        _rpc_call(rpc_url, "anvil_setBalance", [target_addr, "0x8ac7230489e80000"])
+
+        # 5. Execute real debug_traceCall with custom ERC-7562 JS tracer
+        calldata = _encode_validate_user_op_calldata(target_addr, is_paymaster=is_paymaster)
+        raw_trace = run_anvil_debug_trace_call(
+            rpc_url=rpc_url,
+            tx_call={
+                "from": entry_point_address,
+                "to": target_addr,
+                "data": calldata,
+                "gas": "0x1e8480",
+            },
+            timeout=timeout,
+        )
+        events = parse_debug_trace_call_result(raw_trace)
+        return events, target_addr
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except Exception:
+            proc.kill()
+
+
 class TraceMonitorBackend(ValidationBackend):
     """
     EVM Trace Monitor Backend (Step F3).
@@ -559,6 +723,7 @@ class TraceMonitorBackend(ValidationBackend):
         os.makedirs(self.test_dir, exist_ok=True)
         os.makedirs(self.artifact_dir, exist_ok=True)
         self.forge_path: Optional[str] = forge_path if forge_path is not None else _find_forge()
+        self.anvil_path: Optional[str] = _find_anvil() if anvil_rpc_url is None else None
 
     def validate(
         self,
@@ -614,7 +779,49 @@ class TraceMonitorBackend(ValidationBackend):
                     raw_artifact_path=raw_log_path,
                 )
 
-        # 2. Fallback path: Foundry EntryPointSimulations harness (--json -vvvv)
+        # 2. Ephemeral local Anvil debug_traceCall (real opcode + slot provenance trace!)
+        is_paymaster = facts.has_role(Role.PAYMASTER) and not facts.has_role(Role.ACCOUNT)
+        if self.forge_path and self.anvil_path and facts.source_path and os.path.exists(facts.source_path):
+            try:
+                events, target_addr = _run_ephemeral_anvil_trace(
+                    facts=facts,
+                    forge_path=self.forge_path,
+                    anvil_path=self.anvil_path,
+                    entry_point_address=self.entry_point_address,
+                    owner_address=self.sender_address,
+                    is_paymaster=is_paymaster,
+                    timeout=self.timeout,
+                )
+                with open(raw_log_path, "w", encoding="utf-8") as f:
+                    json.dump(
+                        {
+                            "mode": "ephemeral_anvil_debug_traceCall",
+                            "target": target_addr,
+                            "step_count": len(events),
+                            "opcodes": [e.opcode for e in events[:200]],
+                        },
+                        f,
+                        indent=2,
+                    )
+                return self._build_result_from_trace(
+                    trace=events,
+                    harness_code=f"// Ephemeral Anvil debug_traceCall on {facts.contract_name} ({target_addr})",
+                    property_id=property.property_id,
+                    raw_log_path=raw_log_path,
+                    sender_override=target_addr,
+                )
+            except Exception as exc:
+                with open(raw_log_path, "w", encoding="utf-8") as f:
+                    f.write(f"HARNESS_ERROR (ephemeral anvil debug_traceCall): {exc}\n")
+                return ValidationResult(
+                    outcome=Outcome.HARNESS_ERROR,
+                    backend=self.BACKEND_NAME,
+                    property_id=property.property_id,
+                    error_message=f"Ephemeral Anvil debug_traceCall failed: {exc}",
+                    raw_artifact_path=raw_log_path,
+                )
+
+        # 3. Fallback path: Foundry EntryPointSimulations harness (--json -vvvv)
         if not self.forge_path:
             return ValidationResult(
                 outcome=Outcome.HARNESS_ERROR,
@@ -627,7 +834,6 @@ class TraceMonitorBackend(ValidationBackend):
                 raw_artifact_path=raw_log_path,
             )
 
-        is_paymaster = facts.has_role(Role.PAYMASTER) and not facts.has_role(Role.ACCOUNT)
         harness_code = _generate_harness(
             contract_name=facts.contract_name,
             clean_id=clean_id,
@@ -768,10 +974,11 @@ class TraceMonitorBackend(ValidationBackend):
         harness_code: str,
         property_id: str,
         raw_log_path: str,
+        sender_override: Optional[str] = None,
     ) -> ValidationResult:
         violations = evaluate_rules(
             trace,
-            sender=self.sender_address,
+            sender=sender_override or self.sender_address,
             entry_point=self.entry_point_address,
         )
 
@@ -791,6 +998,8 @@ class TraceMonitorBackend(ValidationBackend):
                 },
                 trace_events=trace_event_strs,
                 is_valid=True,
+                expected_test_name=f"test_obligation_{re.sub(r'[^a-zA-Z0-9_]', '_', property_id)}",
+                expected_assertion=first.rule_id,
             )
             return ValidationResult(
                 outcome=Outcome.VIOLATED,

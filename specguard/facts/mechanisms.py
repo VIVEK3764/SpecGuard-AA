@@ -27,13 +27,20 @@ def tag_mechanisms(target_contract: Contract) -> List[MechanismTag]:
     all_fns = target_contract.functions
 
     # 1. delegated_key_set: mapping(address => bool|struct) read in validation function
+    #    (strictly excludes address->address policy maps and address->uint timestamp maps)
     delegated_key_vars: Set[str] = set()
     delegated_key_nodes: List[str] = []
     for fn in validation_fns:
         for sv in fn.state_variables_read:
             if isinstance(sv.type, MappingType):
                 key_type_str = str(sv.type.type_from)
-                if "address" in key_type_str:
+                val_type_str = str(sv.type.type_to).lower()
+                is_key_set_val = val_type_str == "bool" or not (
+                    val_type_str == "address"
+                    or val_type_str.startswith("uint")
+                    or val_type_str.startswith("int")
+                )
+                if "address" in key_type_str and is_key_set_val:
                     delegated_key_vars.add(sv.name)
                     delegated_key_nodes.append(
                         f"Function '{fn.name}' reads address-keyed mapping '{sv.name}' of type '{sv.type}'"
@@ -208,12 +215,13 @@ def tag_mechanisms(target_contract: Contract) -> List[MechanismTag]:
             )
         )
 
-    # 10. policy_map: mapping keyed by address where key is also in delegated_key_set
+    # 10. policy_map: address-keyed policy mapping (excluding delegated_key_set and uint48 expiry maps)
     policy_map_nodes: List[str] = []
     for sv in target_contract.state_variables:
         if isinstance(sv.type, MappingType) and sv.name not in delegated_key_vars:
             key_t = str(sv.type.type_from)
-            if "address" in key_t:
+            val_t = str(sv.type.type_to).lower()
+            if "address" in key_t and "uint48" not in val_t:
                 policy_map_nodes.append(
                     f"State variable '{sv.name}' is an address-keyed policy mapping '{sv.type}'"
                 )

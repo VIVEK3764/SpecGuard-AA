@@ -1,0 +1,25 @@
+name: Verify Reproductions (Step G2)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-reproductions:
+    runs-on: ubuntu-latest
+    # Explicitly no LLM/API credentials and no specguard package installed.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Verify every reproduction script fails standalone
+        env:
+          SPECGUARD_DISABLE_LLM: "1"
+        run: python3 scripts/verify_reproductions.py --repro-dir contracts/test/reproductions
