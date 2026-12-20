@@ -198,5 +198,5 @@ def test_f5_dispatcher_execution_returns_structured_outcome():
         res = dispatcher.validate_property(prop, binding, facts)
         assert isinstance(res, ValidationResult), f"Expected ValidationResult for {p_type}"
         assert isinstance(res.outcome, Outcome), f"Expected Outcome enum for {p_type}, got {type(res.outcome)}"
-        assert res.outcome in {Outcome.VIOLATED, Outcome.HELD, Outcome.HARNESS_ERROR, Outcome.TIMEOUT}
+        assert res.outcome in {Outcome.VIOLATED, Outcome.HELD, Outcome.UNVALIDATABLE, Outcome.HARNESS_ERROR, Outcome.TIMEOUT}
         assert res.property_id == prop.property_id

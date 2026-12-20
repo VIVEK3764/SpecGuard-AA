@@ -107,7 +107,7 @@ def extract_acceptance_paths(contract: Contract) -> List[AcceptancePath]:
             path_nodes = _backtrack_cfg(fn.entry_point, ret_node)
             state_vars_read = _collect_state_vars_on_path(path_nodes)
             conditions = _collect_conditions_on_path(path_nodes)
-            digest_expr, is_local, rec_nodes = _inspect_recovery_calls(path_nodes)
+            digest_expr, is_local, rec_nodes, sig_source = _inspect_recovery_calls(path_nodes)
 
             # Assign meaningful path_id based on characteristics
             if is_local or "session" in ret_str.lower() or any("session" in v.lower() for v in state_vars_read):
@@ -125,6 +125,7 @@ def extract_acceptance_paths(contract: Contract) -> List[AcceptancePath]:
                     return_expression=ret_str,
                     digest_expression=digest_expr,
                     is_local_digest=is_local,
+                    signature_source=sig_source,
                     state_vars_read=list(state_vars_read),
                     recovery_call_nodes=rec_nodes,
                     path_condition=conditions,
@@ -204,35 +205,40 @@ def _collect_conditions_on_path(nodes: List[Node]) -> List[str]:
     return conds
 
 
-def _inspect_recovery_calls(nodes: List[Node]) -> tuple[Optional[str], bool, List[str]]:
+def _inspect_recovery_calls(nodes: List[Node]) -> tuple[Optional[str], bool, List[str], Optional[str]]:
     """
     Inspect signature recovery calls on this path.
-    Returns (digest_expression, is_local_digest, list_of_recovery_call_strings).
+    Returns (digest_expression, is_local_digest, list_of_recovery_call_strings, signature_source).
     """
     rec_nodes = []
     digest_expr = None
     is_local = False
+    sig_source = None
 
     for node in nodes:
         s = str(node)
         if "recover" in s.lower():
             rec_nodes.append(s.strip())
-            # Check first argument to recover
-            # Patterns: ECDSA.recover(hash, sig), recover(userOpHash, sig)
-            match = re.search(r"recover\s*\(\s*([^,\)]+)", s)
+            # Check first and second arguments to recover(hash, sig)
+            match = re.search(r"recover\s*\(\s*([^,\)]+)(?:\s*,\s*([^,\)]+))?", s)
             if match:
                 first_arg = match.group(1).strip()
+                second_arg = (match.group(2) or "").strip()
                 if "userophash" in first_arg.lower():
                     digest_expr = "userOpHash"
                     is_local = False
                 else:
                     digest_expr = first_arg
                     is_local = True
+                if "paymasteranddata" in second_arg.lower() or "paymasterdata" in second_arg.lower():
+                    sig_source = "paymasterAndData"
+                elif "signature" in second_arg.lower():
+                    sig_source = "signature"
 
     if not digest_expr:
         digest_expr = "userOpHash"
 
-    return (digest_expr, is_local, rec_nodes)
+    return (digest_expr, is_local, rec_nodes, sig_source)
 
 
 def _split_multi_branch_paths(fn: Function, existing_paths: List[AcceptancePath]) -> List[AcceptancePath]:
@@ -298,10 +304,82 @@ def _fallback_path_analysis(fn: Function, path_counter: int) -> List[AcceptanceP
     ]
 
 
+def extract_constructor_params(contract: Contract) -> List[Dict[str, str]]:
+    """
+    Step F1: Extract constructor parameter names and types so harnesses
+    instantiate the target contract with the exact expected signature.
+    """
+    ctor = getattr(contract, "constructor", None)
+    if ctor is not None and getattr(ctor, "parameters", None):
+        return [{"name": p.name, "type": str(p.type)} for p in ctor.parameters]
+
+    for fn in getattr(contract, "functions", []):
+        if getattr(fn, "is_constructor", False):
+            return [{"name": p.name, "type": str(p.type)} for p in fn.parameters]
+
+    return []
+
+
+def extract_target_decode_layout(contract: Contract) -> Optional[str]:
+    """
+    Structurally detect how a contract extracts target addresses from callData
+    (e.g., raw leading 20 bytes `callData[:20]` vs ABI-encoded `execute` at `[16:36]`).
+    """
+    for fn in getattr(contract, "functions", []):
+        if getattr(fn, "contract_declarer", contract) != contract:
+            continue
+        for node in getattr(fn, "nodes", []):
+            s = str(node)
+            if re.search(r"bytes20\s*\(\s*\w+\s*\[\s*:?\s*20\s*\]\s*\)", s):
+                return "raw20"
+            if re.search(r"bytes20\s*\(\s*\w+\s*\[\s*16\s*:\s*36\s*\]\s*\)", s):
+                return "abi_execute"
+    return None
+
+
+def _extract_caller_guard(fn: Function) -> tuple[Optional[str], Optional[str], str]:
+    """
+    Determine access control guard for an administrative function.
+    Returns (caller_guard, caller_expr, guard_kind).
+    """
+    # 1. Check modifiers (e.g., onlyOwner, onlyAdmin, onlyGovernance, auth)
+    for mod in getattr(fn, "modifiers", []):
+        m_name = getattr(mod, "name", "")
+        m_lower = m_name.lower()
+        if any(tok in m_lower for tok in ("owner", "admin", "auth", "govern", "role", "guardian", "controller", "operator")):
+            # Derive caller variable name from modifier body if available, else strip "only" prefix
+            caller_expr = None
+            for m_node in getattr(mod, "nodes", []):
+                m_str = str(m_node)
+                match = re.search(r"msg\.sender\s*(?:==|!=)\s*([a-zA-Z_][a-zA-Z0-9_]*)", m_str)
+                if match:
+                    caller_expr = match.group(1)
+                    break
+            if not caller_expr:
+                if m_lower.startswith("only") and len(m_name) > 4:
+                    stripped = m_name[4:]
+                    caller_expr = stripped[0].lower() + stripped[1:]
+                else:
+                    caller_expr = "owner" if "owner" in m_lower else m_name
+            return (m_name, caller_expr, "modifier")
+
+    # 2. Check inline require / if checks against msg.sender
+    for node in getattr(fn, "nodes", []):
+        s = str(node)
+        match = re.search(r"msg\.sender\s*(?:==|!=)\s*([a-zA-Z_][a-zA-Z0-9_]*)", s)
+        if match:
+            caller_expr = match.group(1)
+            return (caller_expr, caller_expr, "require")
+
+    # 3. Unguarded
+    return (None, None, "none")
+
+
 def extract_admin_setups(contract: Contract) -> List[AdminFunctionSetup]:
     """
     Step F1: Finds administrative functions in the contract that write
-    to bound state variables (e.g. setSessionKey, addStake, setPolicy).
+    to bound state variables (e.g. setSessionKey, registerDelegate, addStake, setPolicy).
+    Records the guard, caller expression to prank, all written state vars, and parameter specs.
     """
     admin_setups: List[AdminFunctionSetup] = []
 
@@ -320,20 +398,7 @@ def extract_admin_setups(contract: Contract) -> List[AdminFunctionSetup]:
         if not written:
             continue
 
-        # Detect access guard (e.g. onlyOwner, onlyRole, require(msg.sender == owner))
-        guard = None
-        for mod in fn.modifiers:
-            if "owner" in mod.name.lower() or "admin" in mod.name.lower() or "auth" in mod.name.lower():
-                guard = mod.name
-                break
-
-        if not guard:
-            for node in fn.nodes:
-                s = str(node).lower()
-                if "msg.sender == owner" in s or "msg.sender == admin" in s:
-                    guard = "owner"
-                    break
-
+        guard, caller_expr, guard_kind = _extract_caller_guard(fn)
         params = [{"name": p.name, "type": str(p.type)} for p in fn.parameters]
 
         for sv_name in written:
@@ -341,8 +406,11 @@ def extract_admin_setups(contract: Contract) -> List[AdminFunctionSetup]:
                 AdminFunctionSetup(
                     function_name=fn.name,
                     target_state_var=sv_name,
+                    written_state_vars=list(written),
                     parameters=params,
                     caller_guard=guard,
+                    caller_expr=caller_expr,
+                    guard_kind=guard_kind,
                 )
             )
 

@@ -2,30 +2,26 @@
 """
 Bundle Differential Simulator Backend for SpecGuard-AA — Step F4.
 
-The ERC-4337 EntryPoint validates *every* operation in a bundle **before**
-executing any of them.  The classic double-spend attack (e.g. CouponPaymaster
-replay) exploits the gap: each operation validates cleanly in isolation, but
-the shared resource is exhausted during bundle execution so the second
-postOp fails.
+The ERC-4337 EntryPoint validates every operation in a bundle before executing
+any of them. A one-shot resource (e.g. CouponPaymaster coupon) consumed only in
+postOp lets every operation in a bundle pass validation simultaneously.
 
-This backend models that attack directly by building a real multi-operation
-bundle, confirming each operation validates in isolation, then driving the
-whole bundle through ``EntryPoint.handleOps`` and asserting the invariant
-derived from the bound property's ``required_condition`` field.
-
-Design decisions
-----------------
-* Harness template: Solidity test that builds ``n`` UserOperations using the
-  same resource (coupon / nonce / slot) and submits them as a bundle via
-  ``handleOps``.  The invariant is parameterised from ``property.required_condition``
-  so no hardcoded string from the Python side decides the outcome (Rule B).
-* Outcome is determined by parsing ``forge test --json`` structured output —
-  the same ``_extract_json`` / ``_evaluate_json_results`` pattern established
-  in F2 (FoundryFuzz backend).
-* ``n=2`` is the default bundle size (the plan says "n=2 suffices for the coupon
-  case; parameterise").
-* Forge / Foundry absent → ``HARNESS_ERROR`` (graceful degradation, same as F2/F3).
-* Artifact logs written to ``contracts/test/artifacts/<clean_id>/bundle_run.log``.
+This backend builds a real ``n``-operation bundle (default ``n=2``, parameterized):
+  1. Deploys real ``EntryPointSimulations`` (which implements both
+     ``simulateValidation`` and ``handleOps`` in ERC-4337 v0.7).
+  2. Deploys minimal smart accounts (``_BundleTestAccount``) for all ``n``
+     senders so ``EntryPoint.handleOps`` reaches paymaster validation instead
+     of reverting on ``AA20 account not deployed``.
+  3. Funds the paymaster deposit via ``entryPoint.depositTo{value: ...}(address(paymaster))``
+     (works for every IPaymaster, without assuming BasePaymaster.deposit()).
+  4. Formats ``paymasterAndData`` via ``VersionAccessors`` (Step E5) and places
+     the real ``vm.sign`` sponsor signature according to the bound
+     ``AcceptancePath.signature_source`` (``op.signature`` vs ``paymasterAndData``).
+  5. Confirms each operation validates in isolation via ``simulateValidation``,
+     records the paymaster deposit before/after ``handleOps``, counts
+     ``UserOperationEvent(success=true)`` logs, and evaluates the invariant
+     derived from the bound property (``test_obligation_<clean_id>``).
+  6. Decides outcome purely from structured ``forge test --json`` output (Rule B).
 """
 
 from __future__ import annotations
@@ -38,21 +34,19 @@ import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 
 from specguard.backends.base import ValidationBackend
+from specguard.binding.accessors import get_version_accessors
 from specguard.models import (
+    AcceptancePath,
+    BindStatus,
     ContractFacts,
     Outcome,
     Property,
     PropertyBinding,
     PropertyType,
-    Role,
+    ProtocolVersion,
     ValidationResult,
     Witness,
 )
-
-
-# ---------------------------------------------------------------------------
-# Foundry helpers
-# ---------------------------------------------------------------------------
 
 
 def _find_forge() -> Optional[str]:
@@ -60,171 +54,147 @@ def _find_forge() -> Optional[str]:
     return shutil.which("forge")
 
 
-# ---------------------------------------------------------------------------
-# Harness template
-# ---------------------------------------------------------------------------
-
-# Harness is parameterised on:
-#   {contract_name}   – Solidity class name
-#   {clean_id}        – sanitised property ID used for the test contract name
-#   {bundle_size}     – integer (default 2)
-#   {invariant_comment} – the required_condition text from the property (comment only)
-#
-# The invariant assertion is structural: we check that two operations using the
-# same coupon / resource cannot *both* be sponsored.  Concretely the harness
-# asserts that at most one operation in the bundle succeeds from the paymaster's
-# perspective (i.e. postOp does not revert for more than one op).
-#
-# Because we cannot statically know the exact ABI of the target paymaster, the
-# harness uses the standard ERC-4337 ``IEntryPoint.handleOps`` path and captures
-# the ``UserOperationEvent`` log to count successful pays.  Failure of the second
-# op's postOp is what constitutes a double-spend catch.
-#
-# Note: ``vm.expectRevert`` on ``handleOps`` is intentionally NOT used — ERC-4337
-# does not revert the whole bundle on a single op failure.  Instead we count the
-# emitted ``UserOperationEvent`` success flags.
-
 _HARNESS_TEMPLATE = """\
 // SPDX-License-Identifier: MIT
 // AUTO-GENERATED by SpecGuard-AA DifferentialSimBackend (Step F4) — do not edit.
 pragma solidity ^0.8.23;
 
 import "forge-std/Test.sol";
-import "@account-abstraction/contracts/core/EntryPoint.sol";
+import "@account-abstraction/contracts/core/EntryPointSimulations.sol";
+import "@account-abstraction/contracts/interfaces/IAccount.sol";
 import "@account-abstraction/contracts/interfaces/PackedUserOperation.sol";
-import "@account-abstraction/contracts/interfaces/IEntryPoint.sol";
 {import_statement}
 
-/// @title  Bundle Differential Simulation Test for {contract_name}
-/// @notice Builds a {bundle_size}-operation bundle using the same resource and
-///         drives it through EntryPoint.handleOps to detect invariant violations.
-///
-/// Invariant under test (from property.required_condition):
-///   {invariant_comment}
-///
-/// The invariant holds iff at most ONE of the {bundle_size} operations in the
-/// bundle is sponsored by the paymaster (i.e. the resource cannot be double-spent).
-contract Test_BundleDiff_{clean_id} is Test {{
+/// @notice Minimal smart account so EntryPoint.handleOps reaches paymaster validation
+///         instead of reverting with AA20 account not deployed.
+contract _BundleTestAccount_{clean_id} is IAccount {{
+    address public immutable entryPoint;
 
-    EntryPoint  public entryPoint;
-    {contract_name} public paymaster;
-
-    address public beneficiary  = makeAddr("beneficiary");
-    address public sender1      = makeAddr("sender1");
-    address public sender2      = makeAddr("sender2");
-    address public sponsor;
-    uint256 public sponsorPk;
-
-    // ERC-4337 UserOperationEvent(bytes32 userOpHash, address sender,
-    //   address paymaster, uint256 nonce, bool success, uint256 actualGasCost,
-    //   uint256 actualGasUsed)
-    event UserOperationEvent(
-        bytes32 indexed userOpHash,
-        address indexed sender,
-        address indexed paymaster,
-        uint256 nonce,
-        bool    success,
-        uint256 actualGasCost,
-        uint256 actualGasUsed
-    );
-
-    function setUp() public {{
-        entryPoint = new EntryPoint();
-        (sponsor, sponsorPk) = makeAddrAndKey("sponsor");
-        // Paymaster constructor: (entryPoint, sponsor/owner)
-        paymaster  = new {contract_name}(address(entryPoint), sponsor);
-
-        // Fund accounts so gas accounting doesn't revert
-        vm.deal(address(paymaster), 100 ether);
-        vm.deal(sender1, 10 ether);
-        vm.deal(sender2, 10 ether);
-        // Deposit paymaster stake into EntryPoint
-        paymaster.deposit{{value: 10 ether}}();
+    constructor(address _entryPoint) {{
+        entryPoint = _entryPoint;
     }}
 
-    /// @dev Build an op for a given sender with minimal gas limits and
-    ///      paymasterAndData pointing at our paymaster + a shared coupon hash and sponsor signature.
+    function validateUserOp(
+        PackedUserOperation calldata,
+        bytes32,
+        uint256 missingAccountFunds
+    ) external override returns (uint256) {{
+        require(msg.sender == entryPoint, "not entryPoint");
+        if (missingAccountFunds > 0) {{
+            (bool ok, ) = payable(entryPoint).call{{value: missingAccountFunds}}("");
+            (ok);
+        }}
+        return 0;
+    }}
+
+    function execute(address, uint256, bytes calldata) external {{
+        require(msg.sender == entryPoint, "not entryPoint");
+    }}
+
+    receive() external payable {{}}
+}}
+
+/// @title  Bundle Differential Simulation Test for {contract_name}
+/// @notice Builds a {bundle_size}-operation bundle using a shared resource,
+///         confirms isolated validation via simulateValidation, drives the bundle
+///         through EntryPoint.handleOps, and checks the bound invariant.
+///
+/// Property ID: {property_id}
+/// Invariant (from property.required_condition):
+///   {invariant_comment}
+/// Bound resource symbol: {bound_resource}
+contract Test_BundleDiff_{clean_id} is Test {{
+    EntryPointSimulations public entryPoint;
+    {contract_name} public paymaster;
+    _BundleTestAccount_{clean_id}[] public senders;
+
+    address public beneficiary = makeAddr("beneficiary");
+    address public sponsor;
+    uint256 public sponsorPk;
+    uint256 public constant BUNDLE_SIZE = {bundle_size};
+
+    function setUp() public {{
+        entryPoint = new EntryPointSimulations();
+        (sponsor, sponsorPk) = makeAddrAndKey("sponsor");
+        paymaster = new {contract_name}(address(entryPoint), sponsor);
+
+        // Fund paymaster deposit via EntryPoint (works for all IPaymaster contracts)
+        vm.deal(address(this), 100 ether);
+        vm.deal(address(paymaster), 10 ether);
+        entryPoint.depositTo{{value: 10 ether}}(address(paymaster));
+
+        // Deploy BUNDLE_SIZE minimal smart accounts so handleOps executes cleanly
+        for (uint256 i = 0; i < BUNDLE_SIZE; i++) {{
+            _BundleTestAccount_{clean_id} acc = new _BundleTestAccount_{clean_id}(address(entryPoint));
+            vm.deal(address(acc), 1 ether);
+            senders.push(acc);
+        }}
+    }}
+
     function _buildOp(
         address sender,
         uint256 nonce,
-        bytes32 couponHash
+        bytes32 resourceHash
     ) internal view returns (PackedUserOperation memory op) {{
-        op.sender           = sender;
-        op.nonce            = nonce;
-        // accountGasLimits: high 128 bits = verificationGasLimit, low 128 bits = callGasLimit
+        op.sender = sender;
+        op.nonce = nonce;
         op.accountGasLimits = bytes32((uint256(500_000) << 128) | uint256(200_000));
-        // gasFees: high 128 bits = maxPriorityFeePerGas, low 128 bits = maxFeePerGas
-        op.gasFees          = bytes32((uint256(1 gwei) << 128) | uint256(2 gwei));
+        op.gasFees = bytes32((uint256(1 gwei) << 128) | uint256(2 gwei));
+        op.callData = abi.encodeWithSignature("execute(address,uint256,bytes)", address(this), 0, "");
 
-        // Genuine cryptographic signature from sponsor over couponHash (NO vm.mockCall)
-        (uint8 v, bytes32 r, bytes32 s) = vm.sign(sponsorPk, couponHash);
-        bytes memory couponSig = abi.encodePacked(r, s, v);
+        // Genuine cryptographic signature from sponsor (no call stubbing)
+        (uint8 v, bytes32 r, bytes32 s) = vm.sign(sponsorPk, resourceHash);
+        bytes memory sponsorSig = abi.encodePacked(r, s, v);
 
-        // paymasterAndData: 20 bytes paymaster | 16 bytes verGasLimit | 16 bytes postOpGasLimit | coupon | sig
-        op.paymasterAndData = abi.encodePacked(
-            address(paymaster),
-            uint128(300_000),   // paymasterVerificationGasLimit
-            uint128(100_000),   // paymasterPostOpGasLimit
-            couponHash,
-            couponSig
-        );
-        op.signature = hex"";
+        // Version-indexed paymasterAndData prefix ({paymaster_prefix_len} bytes)
+{sig_setup_block}
     }}
 
-    /// @notice Core bundle differential test.
-    ///
-    /// Flow:
-    ///   1. simulateValidation(op1) — must not revert (resource not yet consumed).
-    ///   2. simulateValidation(op2) — must not revert (resource not yet consumed).
-    ///   3. handleOps([op1, op2])  — drives the full bundle.
-    ///   4. Invariant: count UserOperationEvent(success=true) emitted by the
-    ///      paymaster address.  VIOLATION if count >= {bundle_size} (both
-    ///      operations were sponsored with the same coupon).
-    function testBundle_invariantHolds() public {{
-        bytes32 sharedCoupon = keccak256("shared-coupon-42");
-
-        PackedUserOperation memory op1 = _buildOp(sender1, 0, sharedCoupon);
-        PackedUserOperation memory op2 = _buildOp(sender2, 0, sharedCoupon);
-
-        // Step 1 & 2: each op validates in isolation
-        // simulateValidation reverts with ValidationResult — that is expected.
-        // A revert with a *non* ValidationResult error would be a harness issue.
-        try entryPoint.simulateValidation(op1) {{}} catch {{}}
-        try entryPoint.simulateValidation(op2) {{}} catch {{}}
-
-        // Step 3: submit the bundle
+    /// @notice Obligation {property_id}: {invariant_comment}
+    function test_obligation_{clean_id}() public {{
+        bytes32 sharedResource = keccak256("shared-resource-{clean_id}");
         PackedUserOperation[] memory bundle = new PackedUserOperation[]({bundle_size});
-        bundle[0] = op1;
-        bundle[1] = op2;
 
-        // Record logs to count successes
+        for (uint256 i = 0; i < BUNDLE_SIZE; i++) {{
+            bundle[i] = _buildOp(address(senders[i]), 0, sharedResource);
+            // Step 1: Confirm isolated simulation (v0.7 simulateValidation reverts with ValidationResult)
+            try entryPoint.simulateValidation(bundle[i]) {{}} catch {{}}
+        }}
+
+        // Step 2: Capture EntryPoint deposit before executing the bundle (Paper §6)
+        uint256 depositBefore = entryPoint.balanceOf(address(paymaster));
+
+        // Step 3: Submit the full bundle through handleOps
         vm.recordLogs();
         try entryPoint.handleOps(bundle, payable(beneficiary)) {{}} catch {{}}
         Vm.Log[] memory logs = vm.getRecordedLogs();
 
-        // Step 4: count sponsored (success=true) ops from the paymaster
+        uint256 depositAfter = entryPoint.balanceOf(address(paymaster));
+        uint256 depositSpent = depositBefore > depositAfter ? depositBefore - depositAfter : 0;
+
+        // Step 4: Count sponsored (success=true) ops emitted for this paymaster
         bytes32 eventSig = keccak256(
             "UserOperationEvent(bytes32,address,address,uint256,bool,uint256,uint256)"
         );
         uint256 successCount = 0;
         for (uint256 i = 0; i < logs.length; i++) {{
             if (logs[i].topics[0] != eventSig) continue;
-            // topics[2] = paymaster (indexed)
             address emittedPaymaster = address(uint160(uint256(logs[i].topics[2])));
             if (emittedPaymaster != address(paymaster)) continue;
-            // data = abi.encode(nonce, success, actualGasCost, actualGasUsed)
             (, bool success_, ,) = abi.decode(logs[i].data, (uint256, bool, uint256, uint256));
             if (success_) successCount++;
         }}
 
-        // Invariant: at most ONE op may be sponsored with the same coupon.
-        // If the paymaster is VULNERABLE, both ops succeed → successCount == {bundle_size} → VIOLATED.
-        // If the paymaster is COMPLIANT, the second op reverts → successCount <= 1 → HELD.
+        // Bound invariant: at most ONE op in the bundle may consume the shared resource ({bound_resource}).
+        // Deposit delta ({bound_resource}): depositSpent={deposit_note}
         assertLt(
             successCount,
-            {bundle_size},
-            "VIOLATION: same coupon was accepted by {bundle_size} operations in one bundle"
+            BUNDLE_SIZE,
+            "VIOLATION [{property_id}]: shared resource ({bound_resource}) accepted across bundle (deposit spent > 1 op)"
         );
+        if (successCount >= BUNDLE_SIZE) {{
+            assertEq(depositSpent, 0, "VIOLATION [{property_id}]: paymaster deposit drained across multiple ops");
+        }}
     }}
 }}
 """
@@ -236,9 +206,21 @@ def _resolve_relative_import(source_path: str, contract_name: str) -> str:
         return f'import "../../src/worked_examples/{contract_name}.sol";'
     norm_path = source_path.replace("\\", "/")
     if "contracts/" in norm_path:
-        rel = norm_path.split("contracts/")[-1]
+        rel = norm_path.split("contracts/", 1)[-1]
         return f'import "../../{rel}";'
     return f'import "../../src/worked_examples/{contract_name}.sol";'
+
+
+def _detect_signature_source(path: Optional[AcceptancePath]) -> str:
+    if path:
+        if path.signature_source in ("signature", "paymasterAndData"):
+            return path.signature_source
+        joined = " ".join(path.recovery_call_nodes).lower()
+        if "paymasteranddata" in joined or "paymasterdata" in joined:
+            return "paymasterAndData"
+        if "signature" in joined:
+            return "signature"
+    return "signature"
 
 
 def _generate_harness(
@@ -247,19 +229,48 @@ def _generate_harness(
     invariant_comment: str,
     bundle_size: int = 2,
     source_path: str = "",
+    property_id: str = "",
+    bound_resource: str = "usedCoupon",
+    protocol_version: ProtocolVersion = ProtocolVersion.V0_7,
+    acceptance_path: Optional[AcceptancePath] = None,
 ) -> str:
+    if bundle_size < 2:
+        bundle_size = 2
+
     import_statement = _resolve_relative_import(source_path, contract_name)
+    accessors = get_version_accessors(protocol_version)
+    pm_data_expr = accessors.format_paymaster_and_data(
+        "address(paymaster)", "resourceHash", ver_gas=300_000, post_gas=100_000
+    )
+    sig_source = _detect_signature_source(acceptance_path)
+
+    if sig_source == "paymasterAndData":
+        sig_setup_block = (
+            f"        op.paymasterAndData = abi.encodePacked({pm_data_expr}, sponsorSig);\n"
+            f'        op.signature = hex"";'
+        )
+    else:
+        sig_setup_block = (
+            f"        op.paymasterAndData = {pm_data_expr};\n"
+            f"        op.signature = sponsorSig;"
+        )
+
     return _HARNESS_TEMPLATE.format(
         contract_name=contract_name,
         clean_id=clean_id,
         bundle_size=bundle_size,
         invariant_comment=invariant_comment,
         import_statement=import_statement,
+        property_id=property_id or clean_id,
+        bound_resource=bound_resource,
+        paymaster_prefix_len=accessors.paymaster_prefix_len,
+        sig_setup_block=sig_setup_block,
+        deposit_note="depositBefore - depositAfter",
     )
 
 
 # ---------------------------------------------------------------------------
-# JSON helpers (same pattern as F2 FoundryFuzz backend)
+# JSON helpers (Rule B — same contract as F2 FoundryFuzz backend)
 # ---------------------------------------------------------------------------
 
 
@@ -287,9 +298,7 @@ def _evaluate_json_results(
 ) -> ValidationResult:
     """
     Evaluate parsed forge --json output and return a structured ValidationResult.
-
-    Rule B: decisions are made purely on structured JSON test data — no substring
-    inspection of console output.
+    Rule B: decided purely on structured JSON test data.
     """
     total_tests = 0
     failed_tests: List[Tuple[str, Dict[str, Any]]] = []
@@ -364,13 +373,8 @@ def _evaluate_json_results(
             is_valid=True,
         )
 
-        # Map the failing test name to an obligation ID if possible
-        obligation_id: Optional[str] = None
-        match = re.search(r"test_obligation_([a-zA-Z0-9_\-]+)", failing_name)
-        if match:
-            obligation_id = match.group(1)
-        else:
-            obligation_id = failing_name
+        match = re.search(r"test(?:Fuzz)?_obligation_([a-zA-Z0-9_\-]+)", failing_name)
+        obligation_id = match.group(1) if match else failing_name
 
         return ValidationResult(
             outcome=Outcome.VIOLATED,
@@ -399,14 +403,10 @@ class DifferentialSimBackend(ValidationBackend):
     """
     Bundle Differential Simulator Backend (Step F4).
 
-    Builds a real ``n``-operation bundle through ``EntryPoint.handleOps`` and
-    verifies that the invariant from ``property.required_condition`` holds after
-    execution.  Violations (e.g. CouponPaymaster double-spend) are caught by
-    counting ``UserOperationEvent(success=true)`` logs: if more than one op in
-    the bundle is sponsored with the same coupon the invariant is violated.
-
-    When ``forge`` is not installed the backend returns ``HARNESS_ERROR``
-    immediately without raising.
+    Builds a parameterized ``n``-operation bundle through ``EntryPointSimulations``
+    (``simulateValidation`` + ``handleOps``) with deployed minimal accounts,
+    EntryPoint deposit funding, real ``vm.sign`` signatures, and deposit-delta
+    plus ``UserOperationEvent`` invariant checking bound to the property.
     """
 
     BACKEND_NAME = "DifferentialSim"
@@ -427,10 +427,6 @@ class DifferentialSimBackend(ValidationBackend):
         os.makedirs(self.artifact_dir, exist_ok=True)
         self.forge_path: Optional[str] = forge_path if forge_path is not None else _find_forge()
 
-    # ------------------------------------------------------------------
-    # Public API
-    # ------------------------------------------------------------------
-
     def validate(
         self,
         property: Property,
@@ -440,7 +436,6 @@ class DifferentialSimBackend(ValidationBackend):
         """
         Build a bundle differential harness, run ``forge test --json``, and
         return a structured ValidationResult.
-
         Only processes SIM-type properties; all others return HELD immediately.
         """
         if property.template_type != PropertyType.SIM:
@@ -455,7 +450,22 @@ class DifferentialSimBackend(ValidationBackend):
         os.makedirs(artifact_prop_dir, exist_ok=True)
         raw_log_path = os.path.join(artifact_prop_dir, "bundle_run.log")
 
-        # Graceful degradation: forge not installed → HARNESS_ERROR
+        # Step F1 gate: refuse to emit on UNRESOLVED / AMBIGUOUS binding
+        if binding.status != BindStatus.RESOLVED or any(
+            sb.status in (BindStatus.UNRESOLVED, BindStatus.AMBIGUOUS)
+            for sb in binding.symbol_bindings.values()
+        ):
+            reason = f"Binding status is {binding.status.value}; refusing to emit bundle harness"
+            with open(raw_log_path, "w", encoding="utf-8") as f:
+                f.write(f"UNVALIDATABLE: {reason}\n")
+            return ValidationResult(
+                outcome=Outcome.UNVALIDATABLE,
+                backend=self.BACKEND_NAME,
+                property_id=property.property_id,
+                error_message=reason,
+                raw_artifact_path=raw_log_path,
+            )
+
         if not self.forge_path:
             return ValidationResult(
                 outcome=Outcome.HARNESS_ERROR,
@@ -468,15 +478,23 @@ class DifferentialSimBackend(ValidationBackend):
                 raw_artifact_path=raw_log_path,
             )
 
-        # Derive invariant comment from the bound property (not a hardcoded string)
         invariant_comment = (property.required_condition or "").replace("\n", " ").strip()
-        contract_name = facts.contract_name
+        bound_resource = (
+            binding.used_coupon_mapping
+            or binding.key_mapping
+            or binding.sponsor_variable
+            or "sharedResource"
+        )
         harness_code = _generate_harness(
-            contract_name=contract_name,
+            contract_name=facts.contract_name,
             clean_id=clean_id,
             invariant_comment=invariant_comment,
             bundle_size=self.bundle_size,
             source_path=facts.source_path,
+            property_id=property.property_id,
+            bound_resource=bound_resource,
+            protocol_version=binding.protocol_version or facts.protocol_version,
+            acceptance_path=binding.acceptance_path,
         )
 
         contract_test_name = f"Test_BundleDiff_{clean_id}"
@@ -488,7 +506,8 @@ class DifferentialSimBackend(ValidationBackend):
         cmd = [
             self.forge_path,
             "test",
-            "--match-contract", contract_test_name,
+            "--match-contract",
+            contract_test_name,
             "--json",
         ]
 

@@ -381,3 +381,99 @@ class TestParseForgeTraceJson:
         }
         events = _parse_forge_trace_json(forge_json)
         assert events == []
+
+
+# ---------------------------------------------------------------------------
+# New Step F3 tests: slot provenance, OP-041, Anvil JS tracer, valid harness
+# ---------------------------------------------------------------------------
+
+
+class TestF3Upgrades:
+    def test_storage_owner_associated_with_sender_is_permitted(self):
+        """STO-010: SLOAD inside external contract is allowed if slot owner == sender."""
+        trace = [
+            TraceEvent(
+                opcode="SLOAD",
+                depth=2,
+                address=OTHER_CONTRACT,
+                storage_key="0xabc",
+                storage_owner=SENDER,
+            )
+        ]
+        violations = evaluate_rules(trace, sender=SENDER, entry_point=ENTRY_POINT)
+        assert not any(v.rule_id.startswith("STO-") for v in violations)
+
+    def test_storage_owner_unassociated_is_flagged(self):
+        """STO-021: SLOAD at depth 2 with unassociated slot owner is flagged."""
+        trace = [
+            TraceEvent(
+                opcode="SLOAD",
+                depth=2,
+                address=SENDER,
+                storage_key="0xdef",
+                storage_owner=OTHER_CONTRACT,
+            )
+        ]
+        violations = evaluate_rules(trace, sender=SENDER, entry_point=ENTRY_POINT)
+        assert any(v.rule_id == "STO-021" for v in violations)
+
+    def test_extcodesize_triggers_OP041(self):
+        """OP-041 must flag EXTCODESIZE against non-associated target."""
+        trace = [
+            TraceEvent(opcode="EXTCODESIZE", depth=1, address=SENDER, target=OTHER_CONTRACT)
+        ]
+        violations = evaluate_rules(trace, sender=SENDER, entry_point=ENTRY_POINT)
+        assert any(v.rule_id == "OP-041" for v in violations)
+
+    def test_parse_debug_trace_call_result_preserves_all_fields(self):
+        """Anvil debug_traceCall JS tracer parser records all plan-required fields."""
+        from specguard.backends.trace_monitor import parse_debug_trace_call_result
+
+        raw = {
+            "steps": [
+                {
+                    "op": "SLOAD",
+                    "depth": 2,
+                    "address": OTHER_CONTRACT,
+                    "storageKey": "0x01",
+                    "storageOwner": OTHER_CONTRACT,
+                    "storageValue": "0x02",
+                    "to": "",
+                    "value": "0",
+                    "returnStatus": 1,
+                    "gas": 50000,
+                }
+            ]
+        }
+        events = parse_debug_trace_call_result(raw)
+        assert len(events) == 1
+        assert events[0].storage_owner == OTHER_CONTRACT.lower()
+        assert events[0].storage_key == "0x01"
+        assert events[0].return_status == 1
+
+    def test_generated_harness_uses_valid_hex_and_entrypoint_simulations(self):
+        """Harness must not contain invalid hex literals and must call EntryPointSimulations."""
+        from specguard.backends.trace_monitor import _generate_harness
+
+        code = _generate_harness(
+            "ScopeAccountTwoLevelInternal",
+            "SCOPE_2LVL",
+            source_path="contracts/src/worked_examples/ScopeAccountTwoLevelInternal.sol",
+        )
+        assert "0xEntryPoint" not in code
+        assert "0xSender" not in code
+        assert "EntryPointSimulations" in code
+        assert "simulateValidation" in code
+        assert "test_obligation_SCOPE_2LVL" in code
+        assert 'import "../../src/worked_examples/ScopeAccountTwoLevelInternal.sol";' in code
+
+    def test_zero_tests_nonzero_exit_returns_harness_error(self):
+        backend = _make_backend()
+        res = backend._evaluate(
+            stdout='{"C:T": {"test_results": {}}}',
+            returncode=1,
+            harness_code="// h",
+            property_id="SCOPE_ERR",
+            raw_log_path="trace.log",
+        )
+        assert res.outcome == Outcome.HARNESS_ERROR

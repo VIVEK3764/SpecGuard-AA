@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """
 Dedicated Unit Tests for Step F2: Structured Validation Outcomes (SpecGuard-AA).
 Verifies:
@@ -176,7 +176,7 @@ def test_f2_dispatcher_aggregation():
     binding = PropertyBinding()
     facts = ContractFacts(contract_name="TestContract", source_path="test.sol")
 
-    # If forge is absent, dispatcher returns HARNESS_ERROR
+    # If forge is absent, dispatcher returns HARNESS_ERROR or UNVALIDATABLE
     res = dispatcher.validate_property(prop, binding, facts)
     assert isinstance(res, ValidationResult)
-    assert res.outcome in (Outcome.VIOLATED, Outcome.HELD, Outcome.HARNESS_ERROR)
+    assert res.outcome in (Outcome.VIOLATED, Outcome.HELD, Outcome.UNVALIDATABLE, Outcome.HARNESS_ERROR)

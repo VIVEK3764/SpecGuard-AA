@@ -26,6 +26,8 @@ from specguard.facts.acceptance_paths import (
     extract_acceptance_paths,
     infer_protocol_version,
     extract_admin_setups,
+    extract_constructor_params,
+    extract_target_decode_layout,
 )
 
 # Ensure forge is available on PATH for Slither's underlying crytic-compile platform.
@@ -207,8 +209,10 @@ def extract_facts(solidity_path: str, target_contract_name: Optional[str] = None
     # 8. Infer Protocol Version (Step E5)
     protocol_version = infer_protocol_version(target_contract)
 
-    # 9. Extract Admin Setup Functions (Step F1)
+    # 9. Extract Admin Setup Functions & Constructor Metadata (Step F1)
     admin_setups = extract_admin_setups(target_contract)
+    constructor_params = extract_constructor_params(target_contract)
+    target_decode_layout = extract_target_decode_layout(target_contract)
 
     return ContractFacts(
         contract_name=target_contract.name,
@@ -222,6 +226,8 @@ def extract_facts(solidity_path: str, target_contract_name: Optional[str] = None
         acceptance_paths=acceptance_paths,
         protocol_version=protocol_version,
         admin_setups=admin_setups,
+        constructor_params=constructor_params,
+        target_decode_layout=target_decode_layout,
     )
 
 

@@ -51,9 +51,11 @@ def _make_contract_facts_with_mechanisms(
         state_variables=state_vars or [
             StateVariableFact(name="owner", type_str="address"),
             StateVariableFact(name="sessionKey", type_str="mapping(address => bool)"),
+            StateVariableFact(name="allowedTarget", type_str="mapping(address => address)"),
         ],
         mechanism_tags=mechanisms or [
             MechanismTag(tag="delegated_key_set", evidence_nodes=["mapping(address => bool) sessionKey"]),
+            MechanismTag(tag="policy_map", evidence_nodes=["mapping(address => address) allowedTarget"]),
         ],
         acceptance_paths=acceptance_paths or [
             AcceptancePath(
@@ -175,3 +177,80 @@ def test_e4_zero_confidence_arithmetic_in_binder():
     assert not hasattr(binder, "confidence_threshold"), (
         "Defect: confidence_threshold must be eliminated per Step E4."
     )
+
+
+def test_e4_parses_real_mechanisms_evidence_format():
+    """Binder correctly parses canonical evidence strings produced by specguard/facts/mechanisms.py."""
+    state_vars = [
+        StateVariableFact(name="owner", type_str="address"),
+        StateVariableFact(name="delegateMap", type_str="mapping(address => bool)"),
+        StateVariableFact(name="permittedDest", type_str="mapping(address => address)"),
+    ]
+    mechanisms = [
+        MechanismTag(
+            tag="delegated_key_set",
+            evidence_nodes=[
+                "Function 'validateUserOp' reads address-keyed mapping 'delegateMap' of type 'mapping(address => bool)'"
+            ],
+        ),
+        MechanismTag(
+            tag="policy_map",
+            evidence_nodes=[
+                "State variable 'permittedDest' is an address-keyed policy mapping 'mapping(address => address)'"
+            ],
+        ),
+    ]
+    facts = _make_contract_facts_with_mechanisms(
+        contract_name="RenamedSession",
+        state_vars=state_vars,
+        mechanisms=mechanisms,
+        acceptance_paths=[
+            AcceptancePath(
+                path_id="path_0_session",
+                function_name="validateUserOp",
+                digest_expression="userOpHash",
+                is_local_digest=False,
+                state_vars_read=["delegateMap"],
+            )
+        ],
+    )
+    binder = NormalizerAndBinder()
+    prop = Property(
+        property_id="PROP-SES-REAL",
+        template_type=PropertyType.SESSION,
+        target_role=Role.ACCOUNT,
+        precondition="signedBy(op, K)",
+        required_condition="permittedTarget(op, K)",
+    )
+    binding = binder.bind(prop, facts)
+    assert binding is not None
+    assert binding.status == BindStatus.RESOLVED
+    assert binding.key_mapping == "delegateMap"
+    assert binding.target_policy_mapping == "permittedDest"
+
+
+def test_e4_unresolved_symbol_sets_binding_unresolved():
+    """Missing required policy mapping marks binding UNRESOLVED (no silent override)."""
+    state_vars = [
+        StateVariableFact(name="owner", type_str="address"),
+        StateVariableFact(name="sessionKey", type_str="mapping(address => bool)"),
+    ]
+    mechanisms = [
+        MechanismTag(tag="delegated_key_set", evidence_nodes=["mapping(address => bool) sessionKey"]),
+    ]
+    facts = _make_contract_facts_with_mechanisms(
+        state_vars=state_vars,
+        mechanisms=mechanisms,
+    )
+    binder = NormalizerAndBinder()
+    prop = Property(
+        property_id="PROP-SES-MISSING-POLICY",
+        template_type=PropertyType.SESSION,
+        target_role=Role.ACCOUNT,
+        precondition="signedBy(op, K)",
+        required_condition="permittedTarget(op, K)",
+    )
+    binding = binder.bind(prop, facts)
+    assert binding is not None
+    assert binding.status == BindStatus.UNRESOLVED
+    assert binding.symbol_bindings["allowedTarget"].status == BindStatus.UNRESOLVED

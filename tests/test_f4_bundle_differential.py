@@ -281,3 +281,43 @@ class TestGenerateHarness:
         custom = "No resource may be consumed more than once in a single bundle execution"
         code = _generate_harness("CouponPaymaster", "SIM_CUSTOM", custom)
         assert custom in code
+
+    def test_harness_uses_entrypoint_deposit_to_and_deployed_senders(self):
+        """Must use EntryPointSimulations, depositTo (not paymaster.deposit), and smart account senders."""
+        code = _generate_harness(
+            "CouponPaymaster",
+            "SIM_COUPON",
+            "single use per coupon",
+            bundle_size=3,
+            property_id="PROP-SIM-COUPON",
+            bound_resource="redeemedNonce",
+        )
+        assert "EntryPointSimulations" in code
+        assert "entryPoint.depositTo" in code
+        assert "paymaster.deposit(" not in code
+        assert "paymaster.deposit{" not in code
+        assert "_BundleTestAccount_SIM_COUPON" in code
+        assert "for (uint256 i = 0; i < BUNDLE_SIZE; i++)" in code
+        assert "op.signature = sponsorSig;" in code
+        assert "depositBefore" in code and "depositAfter" in code
+        assert "test_obligation_SIM_COUPON" in code
+        assert "redeemedNonce" in code
+
+    def test_unresolved_binding_returns_unvalidatable(self):
+        from specguard.models import BindStatus
+
+        backend = _make_backend(forge_path="forge")
+        binding = _make_binding()
+        binding.status = BindStatus.UNRESOLVED
+        res = backend.validate(_make_sim_property(), binding, _make_facts())
+        assert res.outcome == Outcome.UNVALIDATABLE
+
+    def test_compliant_coupon_paymaster_fixture_consumes_in_validation(self):
+        import os
+
+        path = os.path.join("contracts", "src", "worked_examples", "CouponPaymaster_Compliant.sol")
+        assert os.path.exists(path)
+        with open(path, "r", encoding="utf-8") as f:
+            src = f.read()
+        val_section = src.split("function postOp")[0]
+        assert "usedCoupon[coupon] = true;" in val_section

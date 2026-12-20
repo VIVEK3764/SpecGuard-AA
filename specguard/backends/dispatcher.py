@@ -55,15 +55,20 @@ class BackendDispatcher:
             backends = [self.fuzz_backend]
         
         last_error_res: Optional[ValidationResult] = None
+        last_unvalidatable_res: Optional[ValidationResult] = None
         for backend in backends:
             res = backend.validate(property, binding, facts)
             if res.outcome == Outcome.VIOLATED:
                 return res
             if res.outcome in (Outcome.HARNESS_ERROR, Outcome.TIMEOUT):
                 last_error_res = res
+            elif res.outcome == Outcome.UNVALIDATABLE:
+                last_unvalidatable_res = res
 
         if last_error_res is not None:
             return last_error_res
+        if last_unvalidatable_res is not None:
+            return last_unvalidatable_res
 
         default_backend_name = backends[0].__class__.__name__ if backends else "Dispatcher"
         return ValidationResult(

@@ -23,6 +23,7 @@ class ValidationBackend(ABC):
         Returns a structured ValidationResult with outcome:
         - Outcome.VIOLATED (with witness)
         - Outcome.HELD (invariant confirmed)
+        - Outcome.UNVALIDATABLE (unresolved/ambiguous binding or missing setup)
         - Outcome.HARNESS_ERROR (compilation / setup / harness syntax error)
         - Outcome.TIMEOUT (execution timed out)
         """

@@ -86,10 +86,19 @@ class SpecGuardPipeline:
         for p in raw_properties:
             print(f"          - [{p.template_type.value}] {p.property_id}: {p.required_condition}")
 
-        print(f"\n[4/4] Normalizing and Binding Properties P_bound...")
+        print(f"\n[4/6] Normalizing and Binding Properties P_bound...")
         bound_pairs = []
+        binding_counts = {
+            "BOUND": 0,
+            "BIND_AMBIGUOUS": 0,
+            "BIND_UNRESOLVED": 0,
+            "GROUNDING_DROPPED": 0,
+            "TEMPLATE_REJECTED": 0,
+            "TYPE_CHECK_REJECTED": 0,
+        }
         for p in raw_properties:
-            bound_res = self.binder.process(p, facts, retrieved_chunks)
+            bound_res, reason = self.binder.process_with_reason(p, facts, retrieved_chunks)
+            binding_counts[reason] = binding_counts.get(reason, 0) + 1
             if bound_res:
                 norm_prop, binding = bound_res
                 bound_pairs.append((norm_prop, binding))
@@ -97,13 +106,26 @@ class SpecGuardPipeline:
                     "property": norm_prop.model_dump(),
                     "binding": binding.model_dump()
                 })
-        print(f"      [+] Successfully Bound {len(bound_pairs)} / {len(raw_properties)} Properties")
+        total_raw = len(raw_properties)
+        unvalidatable_bind = binding_counts["BIND_AMBIGUOUS"] + binding_counts["BIND_UNRESOLVED"]
+        transcript["stage_4_binding_counts"] = binding_counts
+        transcript["stage_4_unvalidatable_fraction"] = (
+            (unvalidatable_bind / total_raw) if total_raw > 0 else 0.0
+        )
+        print(f"      [+] Successfully Bound {len(bound_pairs)} / {total_raw} Properties")
+        print(
+            f"      [+] Binding Breakdown: AMBIGUOUS={binding_counts['BIND_AMBIGUOUS']}, "
+            f"UNRESOLVED={binding_counts['BIND_UNRESOLVED']}, "
+            f"GROUNDING_DROPPED={binding_counts['GROUNDING_DROPPED']}, "
+            f"TYPE_CHECK_REJECTED={binding_counts['TYPE_CHECK_REJECTED']}"
+        )
 
         print(f"\n[5/6] Dispatching Properties to Backend Engines for Validation...")
         active_witnesses = []
         outcome_counts = {
             Outcome.VIOLATED.value: 0,
             Outcome.HELD.value: 0,
+            Outcome.UNVALIDATABLE.value: 0,
             Outcome.HARNESS_ERROR.value: 0,
             Outcome.TIMEOUT.value: 0,
         }
@@ -119,6 +141,8 @@ class SpecGuardPipeline:
             if res.outcome == Outcome.VIOLATED and res.witness:
                 print(f"      [!] VIOLATION FOUND! Backend '{res.backend}' produced valid witness!")
                 active_witnesses.append((norm_prop, binding, res.witness))
+            elif res.outcome == Outcome.UNVALIDATABLE:
+                print(f"      [~] UNVALIDATABLE in {res.backend}: {res.error_message}")
             elif res.outcome == Outcome.HARNESS_ERROR:
                 print(f"      [?] HARNESS_ERROR in {res.backend}: {res.error_message}")
             elif res.outcome == Outcome.TIMEOUT:
