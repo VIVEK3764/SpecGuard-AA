@@ -1,0 +1,56 @@
+[
+  {
+    "property_id": "PROP-001",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "signedBySessionKey(op, K)",
+    "required_condition": "success(validateUserOp(op))",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3rA09VxkF19dP1CZZxaO0xuIdni\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-001\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"User Operation Validator\\\",\\\"bindings\\\":{\\\"function_name\\\":\\\"validateUserOp\\\",\\\"key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-002\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Authorized User\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\",\\\"target_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-003\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Session Key Manager\\\",\\\"bindings\\\":{\\\"session_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-004\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Nonce Manager\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"NOT used(op.coupon)\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-005\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Operation Scope Controller\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[]}] }\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543468,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 279,\n    \"prompt_tokens\": 378,\n    \"total_tokens\": 657,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "PROP-003",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "signedBySessionKey(op, K)",
+    "required_condition": "notExpired(K)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3rA09VxkF19dP1CZZxaO0xuIdni\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-001\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"User Operation Validator\\\",\\\"bindings\\\":{\\\"function_name\\\":\\\"validateUserOp\\\",\\\"key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-002\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Authorized User\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\",\\\"target_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-003\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Session Key Manager\\\",\\\"bindings\\\":{\\\"session_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-004\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Nonce Manager\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"NOT used(op.coupon)\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-005\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Operation Scope Controller\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[]}] }\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543468,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 279,\n    \"prompt_tokens\": 378,\n    \"total_tokens\": 657,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "PROP-005",
+    "template_type": "SCOPE",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "signedBySessionKey(op, K)",
+    "required_condition": "NOT forbiddenOpcodeExecuted(tr)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3rA09VxkF19dP1CZZxaO0xuIdni\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-001\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"User Operation Validator\\\",\\\"bindings\\\":{\\\"function_name\\\":\\\"validateUserOp\\\",\\\"key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-002\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Authorized User\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\",\\\"target_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-003\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Session Key Manager\\\",\\\"bindings\\\":{\\\"session_key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-004\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Nonce Manager\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"NOT used(op.coupon)\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-005\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Operation Scope Controller\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"op\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[]}] }\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543468,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 279,\n    \"prompt_tokens\": 378,\n    \"total_tokens\": 657,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

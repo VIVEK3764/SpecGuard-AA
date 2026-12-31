@@ -13,7 +13,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from specguard.models import ContractFacts
 from specguard.retrieval.corpus import CorpusChunk
-from specguard.retrieval.query_builder import MultiViewQuery, RetrievalQuery
+from specguard.retrieval.query_builder import MultiViewQuery, RetrievalQuery, build_multiview_query
 
 
 class HybridRetriever:

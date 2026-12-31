@@ -1,0 +1,56 @@
+[
+  {
+    "property_id": "P-001",
+    "template_type": "AUTH",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "entry_point_checked",
+    "required_condition": "success(validateUserOp(op))",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3mzMXa8qtecxJvpSuIkh8PfwseR\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"P-001\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-002\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-003\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[op]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-004\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"owner\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"signedBySessionKey(op, owner)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-005\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-006\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543209,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 339,\n    \"prompt_tokens\": 687,\n    \"total_tokens\": 1026,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "P-005",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "entry_point_checked",
+    "required_condition": "notExpired(K)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3mzMXa8qtecxJvpSuIkh8PfwseR\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"P-001\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-002\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-003\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[op]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-004\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"owner\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"signedBySessionKey(op, owner)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-005\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-006\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543209,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 339,\n    \"prompt_tokens\": 687,\n    \"total_tokens\": 1026,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "P-006",
+    "template_type": "PAYMASTER",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "entry_point_checked",
+    "required_condition": "validCoupon(op)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3mzMXa8qtecxJvpSuIkh8PfwseR\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"P-001\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-002\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-003\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[op]\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-004\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"owner\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"signedBySessionKey(op, owner)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-005\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"P-006\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"operation\\\":\\\"validateUserOp\\\",\\\"userOpHash\\\":\\\"bytes32\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543209,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 339,\n    \"prompt_tokens\": 687,\n    \"total_tokens\": 1026,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

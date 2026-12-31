@@ -1,0 +1,20 @@
+[
+  {
+    "property_id": "spec1-SESSION-validation",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "true",
+    "required_condition": "success(validateUserOp(op))",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3pDQgBRNEh56g3Hf1NXqgLyVsKk\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"spec1-SESSION-validation\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"function\\\":\\\"validateUserOp\\\",\\\"parameter\\\":\\\"op\\\"},\\\"precondition\\\":\\\"true\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"spec2-SCOPE-target\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"function\\\":\\\"validateUserOp\\\",\\\"parameter\\\":\\\"op\\\"},\\\"precondition\\\":\\\"true\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[owner]\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543347,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 113,\n    \"prompt_tokens\": 687,\n    \"total_tokens\": 800,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

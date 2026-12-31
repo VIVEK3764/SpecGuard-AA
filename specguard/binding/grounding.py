@@ -147,11 +147,16 @@ class SentenceLevelGroundingEngine:
         Discards ungrounded conjuncts. Rejects entire property if required_condition becomes empty.
         Returns (grounded_property, local_rejections).
         """
+        template_type_val = (
+            prop.template_type.value
+            if hasattr(prop.template_type, "value")
+            else str(prop.template_type)
+        )
         local_rejections: List[GroundingRejection] = []
         if not prop.source_chunk_ids:
             rej = GroundingRejection(
                 property_id=prop.property_id,
-                template_type=prop.template_type.value,
+                template_type=template_type_val,
                 conjunct=prop.required_condition,
                 cited_chunk_id="NONE",
                 reason="No source chunk IDs cited for property.",
@@ -166,7 +171,7 @@ class SentenceLevelGroundingEngine:
         if not cited_chunks:
             rej = GroundingRejection(
                 property_id=prop.property_id,
-                template_type=prop.template_type.value,
+                template_type=template_type_val,
                 conjunct=prop.required_condition,
                 cited_chunk_id=",".join(prop.source_chunk_ids),
                 reason="None of the cited chunk IDs exist in the retrieved evidence set.",

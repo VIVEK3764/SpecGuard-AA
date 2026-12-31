@@ -1,0 +1,90 @@
+[
+  {
+    "file": "ZeroDev_SessionKeyValidator.sol",
+    "status": "DOWNLOADED",
+    "repo": "zerodevapp/kernel",
+    "ref_matched": "v2.4",
+    "commit_sha": "e00c66aa82f6d04809c908d2df27d0bac64785ff",
+    "upstream_path": "src/validator/SessionKeyValidator.sol",
+    "raw_url": "https://raw.githubusercontent.com/zerodevapp/kernel/e00c66aa82f6d04809c908d2df27d0bac64785ff/src/validator/SessionKeyValidator.sol",
+    "bytes": 14423,
+    "lines": 312
+  },
+  {
+    "file": "ZeroDev_ERC165SessionKeyValidator.sol",
+    "status": "DOWNLOADED",
+    "repo": "zerodevapp/kernel",
+    "ref_matched": "v2.4",
+    "commit_sha": "e00c66aa82f6d04809c908d2df27d0bac64785ff",
+    "upstream_path": "src/validator/ERC165SessionKeyValidator.sol",
+    "raw_url": "https://raw.githubusercontent.com/zerodevapp/kernel/e00c66aa82f6d04809c908d2df27d0bac64785ff/src/validator/ERC165SessionKeyValidator.sol",
+    "bytes": 2821,
+    "lines": 69
+  },
+  {
+    "file": "Coinbase_SmartWallet.sol",
+    "status": "DOWNLOADED",
+    "repo": "coinbase/smart-wallet",
+    "ref_matched": "main",
+    "commit_sha": "a4e83fd36c47b64cb4e21e1fa6bb9b04181a66da",
+    "upstream_path": "src/CoinbaseSmartWallet.sol",
+    "raw_url": "https://raw.githubusercontent.com/coinbase/smart-wallet/a4e83fd36c47b64cb4e21e1fa6bb9b04181a66da/src/CoinbaseSmartWallet.sol",
+    "bytes": 15566,
+    "lines": 359
+  },
+  {
+    "file": "Coinbase_VerifyingPaymaster.sol",
+    "status": "DOWNLOADED",
+    "repo": "coinbase/verifying-paymaster",
+    "ref_matched": "master",
+    "commit_sha": "f42791eb05e911d52474e5fc16cfa70ccb7d3ca8",
+    "upstream_path": "src/VerifyingPaymaster.sol",
+    "raw_url": "https://raw.githubusercontent.com/coinbase/verifying-paymaster/f42791eb05e911d52474e5fc16cfa70ccb7d3ca8/src/VerifyingPaymaster.sol",
+    "bytes": 18105,
+    "lines": 416
+  },
+  {
+    "file": "Pimlico_SingletonPaymasterV7.sol",
+    "status": "DOWNLOADED",
+    "repo": "pimlicolabs/singleton-paymaster",
+    "ref_matched": "master",
+    "commit_sha": "1e2305d1102242379b582142f62bd17add12b8c2",
+    "upstream_path": "src/SingletonPaymasterV7.sol",
+    "raw_url": "https://raw.githubusercontent.com/pimlicolabs/singleton-paymaster/1e2305d1102242379b582142f62bd17add12b8c2/src/SingletonPaymasterV7.sol",
+    "bytes": 14667,
+    "lines": 366
+  },
+  {
+    "file": "Alchemy_ModularAccount6900_Base.sol",
+    "status": "DOWNLOADED",
+    "repo": "alchemyplatform/modular-account",
+    "ref_matched": "develop",
+    "commit_sha": "ab9c0c24752d83f79ba7b8c112797502d2c2c5a5",
+    "upstream_path": "src/account/ModularAccountBase.sol",
+    "raw_url": "https://raw.githubusercontent.com/alchemyplatform/modular-account/ab9c0c24752d83f79ba7b8c112797502d2c2c5a5/src/account/ModularAccountBase.sol",
+    "bytes": 49197,
+    "lines": 1128
+  },
+  {
+    "file": "Safe_Safe4337Module.sol",
+    "status": "DOWNLOADED",
+    "repo": "safe-global/safe-modules",
+    "ref_matched": "main",
+    "commit_sha": "08dc99e55aaf304b03885dd8c0e26e73b339997d",
+    "upstream_path": "modules/4337/contracts/Safe4337Module.sol",
+    "raw_url": "https://raw.githubusercontent.com/safe-global/safe-modules/08dc99e55aaf304b03885dd8c0e26e73b339997d/modules/4337/contracts/Safe4337Module.sol",
+    "bytes": 20776,
+    "lines": 360
+  },
+  {
+    "file": "Candide_SocialRecoveryModule.sol",
+    "status": "DOWNLOADED",
+    "repo": "candidelabs/candide-contracts",
+    "ref_matched": "main",
+    "commit_sha": "0420952321b324fda4db902189d946af19457915",
+    "upstream_path": "contracts/modules/social_recovery/SocialRecoveryModule.sol",
+    "raw_url": "https://raw.githubusercontent.com/candidelabs/candide-contracts/0420952321b324fda4db902189d946af19457915/contracts/modules/social_recovery/SocialRecoveryModule.sol",
+    "bytes": 20211,
+    "lines": 437
+  }
+]

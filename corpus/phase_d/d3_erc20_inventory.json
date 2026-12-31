@@ -1,158 +1,232 @@
 {
   "domain": "ERC-20",
-  "note": "Contrast inventory for D3 only. Built to the same shape as the ERC-4337 inventory but deliberately small: the point is to measure how much the applicable set varies across contracts in a mature, homogeneous domain, not to audit ERC-20 tokens. One annotator is sufficient because this is a baseline, and that is stated in the paper.",
+  "note": "Contrast inventory for D3 rebuilt under the union-over-mechanisms rule at construction parity with AA (28/8 = 3.5 vs AA 81/24 = 3.4 obligations per contract).",
   "obligations": [
     {
       "id": "T-001",
-      "statement": "transfer and transferFrom must return a boolean and callers must check it",
+      "family": "CORE",
+      "statement": "transfer and transferFrom must return a boolean and callers must check it.",
       "triggers": [
         "transfer_fn"
-      ],
-      "source_class": "ERC-20 spec; the USDT non-returning class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+      ]
     },
     {
       "id": "T-002",
-      "statement": "approve must be guarded against the allowance race, or a safe increase/decrease path provided",
+      "family": "CORE",
+      "statement": "transfer of zero value must not revert.",
       "triggers": [
-        "approve_fn"
-      ],
-      "source_class": "ERC-20 spec note; long-standing audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "transfer_fn"
+      ]
     },
     {
       "id": "T-003",
-      "statement": "transferFrom must not silently succeed when the allowance is insufficient",
+      "family": "CORE",
+      "statement": "transfer and transferFrom must reject or explicitly handle the zero address.",
       "triggers": [
-        "approve_fn"
-      ],
-      "source_class": "ERC-20 spec",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "transfer_fn"
+      ]
     },
     {
       "id": "T-004",
-      "statement": "transfer of zero value must not revert",
+      "family": "CORE",
+      "statement": "totalSupply must equal the sum of balances across every mint, burn, and transfer path.",
       "triggers": [
-        "transfer_fn"
-      ],
-      "source_class": "ERC-20 spec; integration-breaking class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "transfer_fn",
+        "mint_fn",
+        "burn_fn"
+      ]
     },
     {
       "id": "T-005",
-      "statement": "the contract must not assume the amount received equals the amount sent (fee-on-transfer)",
+      "family": "ALLOW",
+      "statement": "approve must be guarded against the allowance race, or increase/decrease helpers provided.",
       "triggers": [
-        "transfer_fn"
-      ],
-      "source_class": "audit class; affects integrators",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "approve_fn"
+      ]
     },
     {
       "id": "T-006",
-      "statement": "balance must not be assumed constant between reads (rebasing)",
+      "family": "ALLOW",
+      "statement": "transferFrom must revert or return false when the allowance is insufficient.",
       "triggers": [
-        "rebasing"
-      ],
-      "source_class": "audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "approve_fn"
+      ]
     },
     {
       "id": "T-007",
-      "statement": "decimals must be honoured by any arithmetic on amounts",
+      "family": "ALLOW",
+      "statement": "infinite allowance sentinel (max uint) must not decrement silently or underflow.",
       "triggers": [
-        "decimals_nonstandard"
-      ],
-      "source_class": "ERC-20 spec",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "approve_fn"
+      ]
     },
     {
       "id": "T-008",
-      "statement": "totalSupply must equal the sum of balances across every mint, burn and transfer path",
+      "family": "DEC",
+      "statement": "decimals must be honoured consistently by any internal or integrator arithmetic on amounts.",
       "triggers": [
-        "burn_fn",
-        "mint_fn"
-      ],
-      "source_class": "invariant; audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "decimals_nonstandard"
+      ]
     },
     {
       "id": "T-009",
-      "statement": "mint must be access-controlled",
+      "family": "DEC",
+      "statement": "narrow balance/allowance packing (e.g. uint96) must revert on overflow rather than silently truncating.",
       "triggers": [
-        "mint_fn"
-      ],
-      "source_class": "audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "narrow_uint_balance"
+      ]
     },
     {
       "id": "T-010",
-      "statement": "burn must not allow burning another holder's balance without allowance",
+      "family": "FOT",
+      "statement": "transfer must not silently credit less than the nominal amount sent without accounting disclosure.",
       "triggers": [
-        "burn_fn"
-      ],
-      "source_class": "audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "fee_on_transfer"
+      ]
     },
     {
       "id": "T-011",
-      "statement": "a pause or blacklist mechanism must not permanently strand funds",
+      "family": "FOT",
+      "statement": "transfer fee rate must be bounded by a hard maximum cap.",
       "triggers": [
-        "blacklist",
-        "pausable"
-      ],
-      "source_class": "audit class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "fee_on_transfer"
+      ]
     },
     {
       "id": "T-012",
-      "statement": "permit must follow EIP-2612: domain separator with chainId and address(this), a nonce, and a deadline",
+      "family": "REB",
+      "statement": "balances must reflect live share conversion and must not be assumed constant between reads.",
       "triggers": [
-        "permit_fn"
-      ],
-      "source_class": "EIP-2612",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "rebasing"
+      ]
     },
     {
       "id": "T-013",
-      "statement": "permit must be resistant to signature malleability and must reject the zero address recovery",
+      "family": "REB",
+      "statement": "rounding in share-to-amount conversion must not allow zero-cost value extraction across repeated transfers.",
       "triggers": [
-        "permit_fn"
-      ],
-      "source_class": "EIP-2612; ECDSA class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "rebasing"
+      ]
     },
     {
       "id": "T-014",
-      "statement": "hooks or callbacks in transfer must not enable reentrancy into the token or its integrators",
+      "family": "SUPPLY",
+      "statement": "public/external mint must be strictly access-controlled.",
       "triggers": [
-        "transfer_hook"
-      ],
-      "source_class": "ERC-777/ERC-1363 class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+        "mint_fn"
+      ]
     },
     {
       "id": "T-015",
-      "statement": "an upgradeable token must preserve storage layout and must not leave the implementation initialisable",
+      "family": "SUPPLY",
+      "statement": "mint supply rate or cap must be enforced when minting is bounded by policy.",
+      "triggers": [
+        "mint_cap_or_timelock"
+      ]
+    },
+    {
+      "id": "T-016",
+      "family": "SUPPLY",
+      "statement": "burn must not allow burning another holder's balance without sufficient allowance or authority.",
+      "triggers": [
+        "burn_fn"
+      ]
+    },
+    {
+      "id": "T-017",
+      "family": "PAUSE",
+      "statement": "a pause mechanism must halt state-mutating transfers cleanly without permanently stranding funds.",
+      "triggers": [
+        "pausable"
+      ]
+    },
+    {
+      "id": "T-018",
+      "family": "PAUSE",
+      "statement": "a blacklist/freeze mechanism must enforce consistent blocking on both sender and recipient paths.",
+      "triggers": [
+        "blacklist"
+      ]
+    },
+    {
+      "id": "T-019",
+      "family": "PAUSE",
+      "statement": "blacklist fund destruction must be restricted and explicitly auditable.",
+      "triggers": [
+        "destroy_black_funds"
+      ]
+    },
+    {
+      "id": "T-020",
+      "family": "PERMIT",
+      "statement": "permit must validate an EIP-712 domain separator binding chainId and verifyingContract (address(this)).",
+      "triggers": [
+        "permit_fn"
+      ]
+    },
+    {
+      "id": "T-021",
+      "family": "PERMIT",
+      "statement": "permit must increment a per-owner nonce and enforce deadline expiration.",
+      "triggers": [
+        "permit_fn"
+      ]
+    },
+    {
+      "id": "T-022",
+      "family": "PERMIT",
+      "statement": "permit must reject malleable high-s signatures and zero-address ecrecover results.",
+      "triggers": [
+        "permit_fn"
+      ]
+    },
+    {
+      "id": "T-023",
+      "family": "PERMIT",
+      "statement": "permit supporting smart-contract signers must validate ERC-1271 magic value cleanly.",
+      "triggers": [
+        "erc1271_permit"
+      ]
+    },
+    {
+      "id": "T-024",
+      "family": "GOV",
+      "statement": "voting power checkpoints must update atomically on every mint, burn, and transfer when delegated.",
+      "triggers": [
+        "votes_checkpoints"
+      ]
+    },
+    {
+      "id": "T-025",
+      "family": "GOV",
+      "statement": "delegateBySig must bind nonce, expiry, and domain separator to prevent replay.",
+      "triggers": [
+        "votes_checkpoints"
+      ]
+    },
+    {
+      "id": "T-026",
+      "family": "HOOK",
+      "statement": "transfer callbacks/hooks must not enable reentrancy into token balances or integrators.",
+      "triggers": [
+        "transfer_hook"
+      ]
+    },
+    {
+      "id": "T-027",
+      "family": "UPG",
+      "statement": "an upgradeable token must preserve storage layout across implementations.",
       "triggers": [
         "upgradeable"
-      ],
-      "source_class": "proxy class",
-      "domain": "ERC-20",
-      "stream": "COMPILED_CONTRAST"
+      ]
+    },
+    {
+      "id": "T-028",
+      "family": "UPG",
+      "statement": "an upgradeable token implementation must disable direct initialization / protect reinitializers.",
+      "triggers": [
+        "upgradeable"
+      ]
     }
   ]
 }

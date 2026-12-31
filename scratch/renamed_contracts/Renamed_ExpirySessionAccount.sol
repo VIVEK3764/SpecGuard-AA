@@ -34,10 +34,12 @@ contract Renamed_ExpirySessionAccount is IAccount {
         _;
     }
 
-    /// @dev Decode the target address from the first 20 bytes of ABI-encoded callData.
+    /// @dev Decode the target address from classic execute(address,uint256,bytes) callData.
+    ///      4-byte selector occupies [0:4]; the 32-byte ABI-encoded address occupies [4:36]
+    ///      with the 20-byte address right-aligned at [16:36].
     function fn_0(bytes calldata callData) public pure returns (address) {
-        if (callData.length < 20) return address(0);
-        return address(bytes20(callData[:20]));
+        if (callData.length < 36) return address(0);
+        return address(bytes20(callData[16:36]));
     }
 
     /// @dev Recover signer from a 65-byte ECDSA signature.

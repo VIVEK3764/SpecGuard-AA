@@ -1,0 +1,38 @@
+[
+  {
+    "property_id": "1",
+    "template_type": "SESSION",
+    "target_role": "Paymaster",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "decodes_paymaster_data",
+    "required_condition": "success(validateUserOp(op))",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3ocOntx4Qwbv0UJXyS7kGISIv83\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"1\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{},\\\"precondition\\\":\\\"decodes_paymaster_data\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"2\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543310,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 92,\n    \"prompt_tokens\": 1263,\n    \"total_tokens\": 1355,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "2",
+    "template_type": "PAYMASTER",
+    "target_role": "Paymaster",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "entry_point_checked",
+    "required_condition": "NOT used(op.coupon)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3ocOntx4Qwbv0UJXyS7kGISIv83\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"1\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{},\\\"precondition\\\":\\\"decodes_paymaster_data\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"2\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543310,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 92,\n    \"prompt_tokens\": 1263,\n    \"total_tokens\": 1355,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

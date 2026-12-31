@@ -1,0 +1,20 @@
+[
+  {
+    "property_id": "PROP-PAYMASTER-COUPON-001",
+    "template_type": "PAYMASTER",
+    "target_role": "Paymaster",
+    "bindings": {
+      "validator_function": "validatePaymasterUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "success(validatePaymasterUserOp(userOp))",
+    "required_condition": "NOT used(userOp.coupon)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EGmBMljn6i4lw1lJlvNsGlfeWIHv7\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-PAYMASTER-COUPON-001\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validatePaymasterUserOp\\\",\\\"coupon_state_variable\\\":\\\"usedCoupon\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(userOp))\\\",\\\"required_condition\\\":\\\"NOT used(userOp.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-PAYMASTER-SIGNATURE-001\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Sponsor\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validatePaymasterUserOp\\\",\\\"sponsor_signature_variable\\\":\\\"sponsor\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(userOp))\\\",\\\"required_condition\\\":\\\"recover(userOpHash, userOp.signature) == sponsor\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1787667168,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6c111c0105\",\n  \"usage\": {\n    \"completion_tokens\": 156,\n    \"prompt_tokens\": 2151,\n    \"total_tokens\": 2307,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

@@ -294,8 +294,12 @@ class TestTraceMonitorBackendEvaluate:
         assert result.outcome == Outcome.HELD
 
     def test_forge_absent_returns_harness_error(self):
-        """forge_path=None must return HARNESS_ERROR, not raise."""
-        backend = _make_backend(forge_path=None)
+        """forge absent must return HARNESS_ERROR mentioning forge, not raise."""
+        with (
+            patch("specguard.backends.trace_monitor._find_forge", return_value=None),
+            patch("specguard.backends.trace_monitor._find_anvil", return_value=None),
+        ):
+            backend = _make_backend(forge_path=None)
         prop = _make_property()
         facts = _make_facts()
         binding = _make_binding()

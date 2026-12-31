@@ -177,3 +177,33 @@ def test_extract_admin_setups():
     assert setups[0].function_name == "setSessionKey"
     assert setups[0].target_state_var == "sessionKey"
     assert setups[0].caller_guard == "onlyOwner"
+
+
+def test_inspect_recovery_calls_method_style_and_eip191():
+    """Method-style `localDigest.recover(userOp.signature)` resolves digest RHS and EIP-191 wrap."""
+    from specguard.facts.acceptance_paths import _inspect_recovery_calls, _is_acceptance_return
+
+    n_digest = MockNode(
+        "NEW VARIABLE localDigest = keccak256(bytes)(abi.encode(userOp.sender,userOp.nonce,keccak256(bytes)(userOp.callData))).toEthSignedMessageHash()"
+    )
+    n_digest.source_mapping = type(
+        "Mapping",
+        (),
+        {
+            "content": "bytes32 localDigest = keccak256(abi.encode(userOp.sender, userOp.nonce, keccak256(userOp.callData))).toEthSignedMessageHash()"
+        },
+    )()
+    n_rec = MockNode("NEW VARIABLE recoveredSigner = localDigest.recover(userOp.signature)")
+    n_if = MockNode("IF recoveredSigner == owner")
+
+    digest_expr, is_local, rec_nodes, sig_source = _inspect_recovery_calls([n_digest, n_rec, n_if])
+    assert is_local is True
+    assert "toEthSignedMessageHash()" in digest_expr
+    assert "userOp.sender" in digest_expr
+    assert sig_source == "signature"
+    assert len(rec_nodes) == 1  # IF recoveredSigner == owner must NOT match recover()
+
+    assert _is_acceptance_return("RETURN SIG_VALIDATION_FAILED") is False
+    assert _is_acceptance_return("RETURN 1") is False
+    assert _is_acceptance_return("RETURN SIG_VALIDATION_SUCCESS") is True
+    assert _is_acceptance_return("RETURN 0") is True

@@ -1,0 +1,23 @@
+[
+  {
+    "property_id": "PROP-SESSION-AUTH-001",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "success(validateUserOp(op))",
+    "required_condition": "signedBySessionKey(op, K) AND target(op) == allowedTarget[K]",
+    "source_chunk_ids": [
+      "AUDIT-ETH-INFINITISM-README-008",
+      "ERC7562-AUTH-010"
+    ],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-E8tdlCh2lOU2Q9JJroXzmcr29tB5f\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-SESSION-AUTH-001\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validateUserOp\\\",\\\"session_key_variable\\\":\\\"sessionKey\\\",\\\"allowed_target_variable\\\":\\\"allowedTarget\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"signedBySessionKey(op, K) AND target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[\\\"AUDIT-ETH-INFINITISM-README-008\\\",\\\"ERC7562-AUTH-010\\\"]},{\\\"property_id\\\":\\\"PROP-SCOPE-SECONDARY-VALIDATION\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{},\\\"precondition\\\":\\\"validatedUserOp(op)\\\",\\\"required_condition\\\":\\\"secondValidationNeeded(op)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-SCOPE-025\\\",\\\"ERC7562-SCOPE-027\\\"]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1785789213,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_e160a45017\",\n  \"usage\": {\n    \"completion_tokens\": 174,\n    \"prompt_tokens\": 3084,\n    \"total_tokens\": 3258,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 2944\n    }\n  }\n}"
+  }
+]

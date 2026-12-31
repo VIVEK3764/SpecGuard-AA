@@ -637,7 +637,7 @@ def test_f1_local_digest_preserves_eip191_wrap(tmp_path):
     harness = backend._generate_harness(prop, binding, facts)
     assert harness is not None
     assert "MessageHashUtils.sol" in harness
-    assert "toEthSignedMessageHash()" in harness
+    assert "MessageHashUtils.toEthSignedMessageHash(" in harness
 
 
 def test_f1_binder_uses_real_paymaster_selector():
@@ -674,3 +674,43 @@ def test_f1_binder_uses_real_paymaster_selector():
     binding = NormalizerAndBinder().bind(prop, facts)
     assert binding is not None
     assert binding.symbol_bindings["validator"].evidence == ["selector:0x52b7512c"]
+
+
+def test_f1_missing_coupon_mapping_emits_unvalidatable(tmp_path):
+    """Task 1.3: Missing used_coupon_mapping or sponsor_variable returns UNVALIDATABLE (no silent fallback)."""
+    backend = FoundryFuzzBackend(
+        forge_path="forge",
+        test_dir=str(tmp_path / "gen"),
+        artifact_dir=str(tmp_path / "art"),
+    )
+    facts = _make_facts(
+        contract_name="CouponPaymaster",
+        source_path="contracts/src/worked_examples/CouponPaymaster.sol",
+        protocol_version=ProtocolVersion.V0_7,
+    )
+    prop = Property(
+        property_id="PROP-PM-MISSING-MAP",
+        template_type=PropertyType.PAYMASTER,
+        target_role=Role.PAYMASTER,
+        precondition="validCoupon(op)",
+        required_condition="singleUse(coupon)",
+    )
+    binding_no_coupon = PropertyBinding(
+        validator_function="validatePaymasterUserOp",
+        used_coupon_mapping=None,
+        sponsor_variable="sponsor",
+        status=BindStatus.RESOLVED,
+    )
+    assert backend._generate_harness(prop, binding_no_coupon, facts) is None
+    res1 = backend.validate(prop, binding_no_coupon, facts)
+    assert res1.outcome == Outcome.UNVALIDATABLE
+
+    binding_no_sponsor = PropertyBinding(
+        validator_function="validatePaymasterUserOp",
+        used_coupon_mapping="usedCoupon",
+        sponsor_variable=None,
+        status=BindStatus.RESOLVED,
+    )
+    assert backend._generate_harness(prop, binding_no_sponsor, facts) is None
+    res2 = backend.validate(prop, binding_no_sponsor, facts)
+    assert res2.outcome == Outcome.UNVALIDATABLE

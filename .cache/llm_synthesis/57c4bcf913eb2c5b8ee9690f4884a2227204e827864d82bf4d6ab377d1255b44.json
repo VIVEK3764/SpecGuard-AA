@@ -1,0 +1,44 @@
+[
+  {
+    "property_id": "P-001",
+    "template_type": "AUTH",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "NOT used(op.coupon)",
+    "required_condition": "success(validateUserOp(op))",
+    "source_chunk_ids": [
+      "ERC7562-AUTH-010",
+      "ERC4337-SPEC-021"
+    ],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3pbtzhWJb2dnHcWxVAcflxpvVGU\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"P-001\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"userOp\\\":\\\"userOp\\\"},\\\"precondition\\\":\\\"NOT used(op.coupon)\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-AUTH-010\\\",\\\"ERC4337-SPEC-021\\\"]},{\\\"property_id\\\":\\\"P-002\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[\\\"ERC4337-SPEC-021\\\",\\\"AUDIT-33AUDITS-AA-001\\\"]},{\\\"property_id\\\":\\\"P-003\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"nonce\\\":\\\"n\\\"},\\\"precondition\\\":\\\"notExpired(K)\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-AUTH-010\\\",\\\"AUDIT-33AUDITS-AA-001\\\"]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543371,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 209,\n    \"prompt_tokens\": 883,\n    \"total_tokens\": 1092,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "P-002",
+    "template_type": "SESSION",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "signedBySessionKey(op, K)",
+    "required_condition": "target(op) == allowedTarget[K]",
+    "source_chunk_ids": [
+      "ERC4337-SPEC-021",
+      "AUDIT-33AUDITS-AA-001"
+    ],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3pbtzhWJb2dnHcWxVAcflxpvVGU\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"P-001\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"userOp\\\":\\\"userOp\\\"},\\\"precondition\\\":\\\"NOT used(op.coupon)\\\",\\\"required_condition\\\":\\\"success(validateUserOp(op))\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-AUTH-010\\\",\\\"ERC4337-SPEC-021\\\"]},{\\\"property_id\\\":\\\"P-002\\\",\\\"template_type\\\":\\\"SESSION\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"key\\\":\\\"K\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K]\\\",\\\"source_chunk_ids\\\":[\\\"ERC4337-SPEC-021\\\",\\\"AUDIT-33AUDITS-AA-001\\\"]},{\\\"property_id\\\":\\\"P-003\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"nonce\\\":\\\"n\\\"},\\\"precondition\\\":\\\"notExpired(K)\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-AUTH-010\\\",\\\"AUDIT-33AUDITS-AA-001\\\"]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543371,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 209,\n    \"prompt_tokens\": 883,\n    \"total_tokens\": 1092,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

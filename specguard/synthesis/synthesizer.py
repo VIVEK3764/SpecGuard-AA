@@ -56,7 +56,8 @@ Supporting Evidence Chunks C:
 {evidence_json}
 
 CRITICAL CONSTRAINTS:
-1. You MUST select 'template_type' ONLY from: 'SESSION', 'PAYMASTER', 'AUTH', 'NONCE', 'SCOPE'.
+1. You MUST select 'template_type' ONLY from: 'SESSION', 'PAYMASTER', 'AUTH', 'NONCE', 'SCOPE', 'SIM'.
+   Use 'SIM' when the obligation concerns cross-operation bundle validation vs execution/postOp ordering (e.g., single-use resource consumption across a bundle).
 2. For citations, you MUST cite the 'id' field of the chunks provided in the evidence block above.
 3. Predicate Grammar:
 {grammar_text}

@@ -1,0 +1,20 @@
+[
+  {
+    "property_id": "PROP-COUPON-VALIDATION",
+    "template_type": "PAYMASTER",
+    "target_role": "Paymaster",
+    "bindings": {
+      "validator_function": "validatePaymasterUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "success(validatePaymasterUserOp(userOp)) AND validCoupon(userOp)",
+    "required_condition": "NOT used(userOp.coupon)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EGmDTKC4ZYwHMP27T7uXic2pFTz1o\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-COUPON-VALIDATION\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validatePaymasterUserOp\\\",\\\"state_var_write\\\":\\\"sv_1\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(userOp)) AND validCoupon(userOp)\\\",\\\"required_condition\\\":\\\"NOT used(userOp.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-SIGNATURE-RECOVERY\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"recovery_function\\\":\\\"fn_1\\\",\\\"validator_function\\\":\\\"validatePaymasterUserOp\\\"},\\\"precondition\\\":\\\"uses_signature_recovery AND success(validatePaymasterUserOp(userOp))\\\",\\\"required_condition\\\":\\\"signedByUserOpHash(userOp.hash, userOp.sig)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-POSTOP-CHECK\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"postop_function\\\":\\\"postOp\\\",\\\"state_var_write\\\":\\\"sv_1\\\"},\\\"precondition\\\":\\\"NOT forbiddenOpcodeExecuted(tr) AND executePostOp(userOp)\\\",\\\"required_condition\\\":\\\"state_var_write == used(userOp.coupon)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"PROP-ENTRY-POINT-INTEGRITY\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"guard_variable\\\":\\\"entryPoint\\\"},\\\"precondition\\\":\\\"entry_point_checked\\\",\\\"required_condition\\\":\\\"actualEntryPoint == entryPoint\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1787667299,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6c111c0105\",\n  \"usage\": {\n    \"completion_tokens\": 296,\n    \"prompt_tokens\": 2081,\n    \"total_tokens\": 2377,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

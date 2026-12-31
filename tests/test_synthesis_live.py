@@ -20,6 +20,11 @@ HAS_KEY = bool(
     (os.getenv("ANTHROPIC_API_KEY") and os.getenv("ANTHROPIC_API_KEY").strip())
     or (os.getenv("OPENAI_API_KEY") and os.getenv("OPENAI_API_KEY").strip())
 )
+RUN_LIVE_TESTS = os.getenv("RUN_LIVE_TESTS", "").strip() == "1"
+LIVE_SKIP_REASON = (
+    "Live LLM tests are opt-in to avoid accidental API spend; "
+    "set RUN_LIVE_TESTS=1 with a configured API key to run."
+)
 
 SESSION_ACCOUNT_PATH = os.path.join(
     "contracts", "src", "worked_examples", "SessionAccount.sol"
@@ -29,7 +34,7 @@ EXPIRY_SESSION_PATH = os.path.join(
 )
 
 
-@pytest.mark.skipif(not HAS_KEY, reason="No live LLM API key configured in environment or .env file")
+@pytest.mark.skipif(not (HAS_KEY and RUN_LIVE_TESTS), reason=LIVE_SKIP_REASON)
 def test_live_synthesis_session_account():
     facts = extract_facts(SESSION_ACCOUNT_PATH)
     corpus = load_corpus("corpus")
@@ -37,22 +42,21 @@ def test_live_synthesis_session_account():
     evidence = HybridRetriever(corpus).retrieve_all_for_contract(queries, facts)
 
     synthesizer = PropertySynthesizer(live=True)
-    prompt = synthesizer.get_llm_prompt(facts, evidence)
-    
-    # Confirm raw API key is NEVER present in prompt
-    anthropic_key = os.getenv("ANTHROPIC_API_KEY")
-    if anthropic_key and anthropic_key.strip():
-        assert anthropic_key.strip() not in prompt
-
-    openai_key = os.getenv("OPENAI_API_KEY")
-    if openai_key and openai_key.strip():
-        assert openai_key.strip() not in prompt
-
     props = synthesizer.synthesize(facts, evidence, force_live=True)
     assert len(props) > 0, "Live synthesis must produce candidate properties"
 
+    # Confirm raw API key is NEVER leaked into synthesized property payloads
+    serialized = "\n".join(str(p.raw_prompt_response or "") for p in props)
+    anthropic_key = os.getenv("ANTHROPIC_API_KEY")
+    if anthropic_key and anthropic_key.strip():
+        assert anthropic_key.strip() not in serialized
 
-@pytest.mark.skipif(not HAS_KEY, reason="No live LLM API key configured in environment or .env file")
+    openai_key = os.getenv("OPENAI_API_KEY")
+    if openai_key and openai_key.strip():
+        assert openai_key.strip() not in serialized
+
+
+@pytest.mark.skipif(not (HAS_KEY and RUN_LIVE_TESTS), reason=LIVE_SKIP_REASON)
 def test_live_synthesis_expiry_session_account():
     facts = extract_facts(EXPIRY_SESSION_PATH)
     corpus = load_corpus("corpus")

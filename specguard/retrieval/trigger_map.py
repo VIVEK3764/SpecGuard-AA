@@ -77,11 +77,13 @@ TRIGGER_MAP: Dict[str, TriggerEntry] = {
     # 5. consumed_set+postop_handler (composite)
     "consumed_set+postop_handler": TriggerEntry(
         mechanism="consumed_set+postop_handler",
-        topics=["consumption ordering", "bundle double spend", "validation phase consumption"],
+        topics=["consumption ordering", "bundle double spend", "validation phase consumption", "two loop ordering"],
         probes=[
             "coupon marked consumed during validation phase before execution",
             "single use token consumption before postop callback",
             "bundle validation preceding execution ordering constraint",
+            "entrypoint validates all operations in bundle before executing any",
+            "state update deferred to postop across multi operation bundle",
         ],
         date_added="2026-09-01",
     ),

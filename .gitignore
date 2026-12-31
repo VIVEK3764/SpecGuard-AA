@@ -8,8 +8,8 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# SpecGuard & LLM Synthesis Caches
-.cache/
+# SpecGuard & LLM Synthesis Caches (.cache/llm_synthesis/ is committed for reproducibility)
+.cache/chroma_db/
 cache/
 
 # Foundry / Solidity Build Artifacts

@@ -1,0 +1,22 @@
+[
+  {
+    "property_id": "PROP-OPCODE-VALIDATION",
+    "template_type": "SCOPE",
+    "target_role": "Generic",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "validationBeforeBlock()",
+    "required_condition": "NOT forbiddenOpcodeExecuted(op)",
+    "source_chunk_ids": [
+      "ERC7562-SCOPE-026"
+    ],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3s7xzmVY0OtjcrYr8AicXNB3H1t\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-VALIDATION-SCOPE-STORAGE\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"state_access_policy\\\":\\\"restrictedStorageAccess\\\",\\\"account_storage\\\":\\\"accountStorage\\\"},\\\"precondition\\\":\\\"validationPhaseInProgress()\\\",\\\"required_condition\\\":\\\"noOverlapInStorageAccess()\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-SCOPE-027\\\"]},{\\\"property_id\\\":\\\"PROP-NONCE-SEMI-ABSTRACTION\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"nonce_policy\\\":\\\"semiAbstractNonce\\\",\\\"transaction_order\\\":\\\"customOrder\\\"},\\\"precondition\\\":\\\"nonceCheckInProgress()\\\",\\\"required_condition\\\":\\\"sequenceOrCustomDefined()\\\",\\\"source_chunk_ids\\\":[\\\"ERC4337-SPEC-008\\\"]},{\\\"property_id\\\":\\\"PROP-SIGNATURE-VALIDATION\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"Account\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validateUserOp\\\",\\\"verified_owner\\\":\\\"owner\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"ECDSA.recover(userOpHash, userOp.signature) == owner\\\",\\\"source_chunk_ids\\\":[\\\"AUDIT-ETH-INFINITISM-README-008\\\"]},{\\\"property_id\\\":\\\"PROP-OPCODE-VALIDATION\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Generic\\\",\\\"bindings\\\":{\\\"opcode_rule\\\":\\\"forbiddenOpcode\\\"},\\\"precondition\\\":\\\"validationBeforeBlock()\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(op)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-SCOPE-026\\\"]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543527,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 294,\n    \"prompt_tokens\": 2504,\n    \"total_tokens\": 2798,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

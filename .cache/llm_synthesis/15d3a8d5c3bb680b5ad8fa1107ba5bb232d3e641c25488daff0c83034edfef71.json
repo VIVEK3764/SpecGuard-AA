@@ -1,0 +1,22 @@
+[
+  {
+    "property_id": "PROP-SCOPE-VALIDATION-OPCODE",
+    "template_type": "SCOPE",
+    "target_role": "Generic",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "success(validatePaymasterUserOp(op))",
+    "required_condition": "NOT forbiddenOpcodeExecuted(tr)",
+    "source_chunk_ids": [
+      "ERC7562-SCOPE-026"
+    ],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-E8tdwDZSwvCQcOTj1JxlRwTXkd8ze\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"PROP-PAYMASTER-ADDRESS-CHECK\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validatePaymasterUserOp\\\",\\\"entry_point\\\":\\\"entryPoint\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(op))\\\",\\\"required_condition\\\":\\\"origin(op) == entryPoint\\\",\\\"source_chunk_ids\\\":[\\\"ERC4337-SPEC-021\\\"]},{\\\"property_id\\\":\\\"PROP-PAYMASTER-SIGNATURE-VALIDATION\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"Paymaster\\\",\\\"bindings\\\":{\\\"validator_function\\\":\\\"validateUserOp\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT signatureValidationFailed\\\",\\\"source_chunk_ids\\\":[\\\"AUDIT-33AUDITS-AA-001\\\"]},{\\\"property_id\\\":\\\"PROP-SCOPE-STORAGE-ACCESS\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Generic\\\",\\\"bindings\\\":{\\\"operation_type\\\":\\\"UserOperation\\\",\\\"storage_limit\\\":\\\"accountAssociatedStorage\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(op))\\\",\\\"required_condition\\\":\\\"storageAccessLimitedTo(op, accountAssociatedStorage)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-SCOPE-027\\\"]},{\\\"property_id\\\":\\\"PROP-PAYMASTER-NONCE-CHECK\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"Generic\\\",\\\"bindings\\\":{\\\"user_operation\\\":\\\"UserOperation\\\",\\\"nonce_field\\\":\\\"op.nonce\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(op))\\\",\\\"required_condition\\\":\\\"nonceVerifiedWithUserOp(op, op.nonce)\\\",\\\"source_chunk_ids\\\":[\\\"ERC4337-SPEC-015\\\"]},{\\\"property_id\\\":\\\"PROP-SCOPE-VALIDATION-OPCODE\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"Generic\\\",\\\"bindings\\\":{\\\"validation_function\\\":\\\"validateUserOp\\\",\\\"opcode_usage\\\":\\\"prohibitedOpCodes\\\"},\\\"precondition\\\":\\\"success(validatePaymasterUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[\\\"ERC7562-SCOPE-026\\\"]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1785789224,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_e160a45017\",\n  \"usage\": {\n    \"completion_tokens\": 387,\n    \"prompt_tokens\": 2699,\n    \"total_tokens\": 3086,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 2560\n    }\n  }\n}"
+  }
+]

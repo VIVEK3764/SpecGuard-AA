@@ -280,6 +280,12 @@ class FoundryFuzzBackend(ValidationBackend):
             val_fn = binding.validator_function or "validatePaymasterUserOp"
             if not val_fn:
                 return "Missing validator function binding for PAYMASTER property"
+            if not binding.used_coupon_mapping or not binding.sponsor_variable:
+                return (
+                    f"Missing required PAYMASTER binding(s): "
+                    f"used_coupon_mapping={binding.used_coupon_mapping}, "
+                    f"sponsor_variable={binding.sponsor_variable}"
+                )
         elif t not in (PropertyType.AUTH, PropertyType.NONCE):
             return f"PropertyType {t.value} is not handled by FoundryFuzzBackend"
 
@@ -532,8 +538,10 @@ contract Test_{clean_id} is Test {{
         path: Optional[AcceptancePath],
         binding_header: str,
     ) -> str:
-        coupon_var = binding.used_coupon_mapping or "usedCoupon"
-        sponsor_var = binding.sponsor_variable or "sponsor"
+        if not binding.used_coupon_mapping or not binding.sponsor_variable:
+            return None
+        coupon_var = binding.used_coupon_mapping
+        sponsor_var = binding.sponsor_variable
         extra_decls, ctor_call = self._emit_constructor_call(
             facts, contract_name, default_role_var="sponsor", admin_setups=[], entry_point_expr="address(entryPoint)"
         )
@@ -892,6 +900,13 @@ contract Test_{clean_id} is Test {{
             needs_eth_sign = "toethsignedmessagehash" in expr.lower() or any(
                 "toethsignedmessagehash" in n.lower() for n in path.recovery_call_nodes
             )
+            # Rewrite method-style `.toEthSignedMessageHash()` to explicit library call so harness
+            # compiles without requiring `using MessageHashUtils for bytes32;`.
+            method_match = re.match(r"^(.*)\.toEthSignedMessageHash\s*\(\s*\)\s*$", expr, re.DOTALL)
+            if method_match:
+                inner = method_match.group(1).strip()
+                expr = f"MessageHashUtils.toEthSignedMessageHash({inner})"
+                needs_eth_sign = True
             if "keccak256(" in expr and expr.count("(") == expr.count(")"):
                 if needs_eth_sign and "toethsignedmessagehash" not in expr.lower():
                     expr = f"MessageHashUtils.toEthSignedMessageHash({expr})"

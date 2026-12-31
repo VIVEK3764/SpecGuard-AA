@@ -194,7 +194,8 @@ class TestEvaluateJsonResults:
 
 
 class TestDifferentialSimBackend:
-    def test_forge_absent_returns_harness_error(self):
+    def test_forge_absent_returns_harness_error(self, monkeypatch):
+        monkeypatch.setattr("specguard.backends.differential_sim._find_forge", lambda: None)
         backend = _make_backend(forge_path=None)
         result = backend.validate(_make_sim_property(), _make_binding(), _make_facts())
         assert result.outcome == Outcome.HARNESS_ERROR

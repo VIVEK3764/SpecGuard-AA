@@ -146,15 +146,16 @@ def extract_acceptance_paths(contract: Contract) -> List[AcceptancePath]:
 def _is_acceptance_return(ret_str: str) -> bool:
     """Check if return expression indicates validation success."""
     r = ret_str.replace("RETURN", "").strip()
+    r_low = r.lower()
+    # Explicitly exclude SIG_VALIDATION_FAILED (1)
+    if "failed" in r_low or "sig_validation_failed" in r_low or r == "1":
+        return False
     # VALIDATION_SUCCESS is 0 in ERC-4337
-    if "0" in r or "validationsuccess" in r.lower() or "validation_success" in r.lower():
-        # Exclude SIG_VALIDATION_FAILED (1)
-        if "failed" in r.lower() or "sig_validation_failed" in r.lower():
-            return False
+    if "0" in r or "validationsuccess" in r_low or "validation_success" in r_low:
         return True
     # Packed validation data where authorizer is 0: (validUntil << 160) | (validAfter << 208)
-    if "packvalidationdata" in r.lower():
-        if "true" in r.lower():  # authorizer failed
+    if "packvalidationdata" in r_low:
+        if "true" in r_low:  # authorizer failed
             return False
         return True
     return True
@@ -205,34 +206,82 @@ def _collect_conditions_on_path(nodes: List[Node]) -> List[str]:
     return conds
 
 
+def _extract_local_var_rhs(node: Node) -> Optional[tuple[str, str]]:
+    """Extract (var_name, rhs_expr) from a local variable declaration/assignment node."""
+    s = str(node).strip()
+    m_slither = re.match(
+        r"^(?:NEW VARIABLE\s+|EXPRESSION\s+)?([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$", s
+    )
+    if not m_slither:
+        return None
+    var_name = m_slither.group(1)
+    rhs = m_slither.group(2).strip()
+    # Prefer raw source_mapping.content when available because Slither writes `keccak256(bytes)(...)`.
+    sm = getattr(node, "source_mapping", None)
+    raw = (getattr(sm, "content", "") or "").strip() if sm else ""
+    if raw:
+        m_raw = re.search(rf"\b{re.escape(var_name)}\s*=\s*(.+?)\s*;?\s*$", raw, re.DOTALL)
+        if m_raw:
+            rhs = re.sub(r"\s+", " ", m_raw.group(1)).strip()
+    return (var_name, rhs)
+
+
 def _inspect_recovery_calls(nodes: List[Node]) -> tuple[Optional[str], bool, List[str], Optional[str]]:
     """
     Inspect signature recovery calls on this path.
+    Handles both static calls (`ECDSA.recover(hash, sig)`) and library method calls
+    (`localDigest.recover(sig)` via `using ECDSA for bytes32`).
     Returns (digest_expression, is_local_digest, list_of_recovery_call_strings, signature_source).
     """
     rec_nodes = []
     digest_expr = None
     is_local = False
     sig_source = None
+    local_var_exprs: Dict[str, str] = {}
 
     for node in nodes:
+        assigned = _extract_local_var_rhs(node)
+        if assigned:
+            v_name, v_rhs = assigned
+            local_var_exprs[v_name] = v_rhs
+
         s = str(node)
-        if "recover" in s.lower():
+        if re.search(r"\brecover\s*\(", s):
             rec_nodes.append(s.strip())
-            # Check first and second arguments to recover(hash, sig)
-            match = re.search(r"recover\s*\(\s*([^,\)]+)(?:\s*,\s*([^,\)]+))?", s)
+            # Match optional receiver `recv.recover(arg1, arg2?)`
+            match = re.search(
+                r"(?:([a-zA-Z_][a-zA-Z0-9_]*)\s*\.)?\brecover\s*\(\s*([^,\)]+)(?:\s*,\s*([^,\)]+))?",
+                s,
+            )
             if match:
-                first_arg = match.group(1).strip()
-                second_arg = (match.group(2) or "").strip()
-                if "userophash" in first_arg.lower():
+                receiver = (match.group(1) or "").strip()
+                first_arg = match.group(2).strip()
+                second_arg = (match.group(3) or "").strip()
+                is_method_call = bool(
+                    receiver and receiver.lower() not in ("ecdsa", "signaturechecker", "cryptography") and not second_arg
+                )
+                if is_method_call:
+                    digest_candidate = receiver
+                    sig_candidate = first_arg
+                else:
+                    digest_candidate = first_arg
+                    sig_candidate = second_arg
+
+                resolved_digest = local_var_exprs.get(digest_candidate, digest_candidate)
+                if "keccak256" not in resolved_digest.lower() and "userophash" in resolved_digest.lower():
+                    digest_expr = resolved_digest if "toethsignedmessagehash" in resolved_digest.lower() else "userOpHash"
+                    is_local = False
+                elif "userophash" in digest_candidate.lower() and "keccak256" not in digest_candidate.lower():
                     digest_expr = "userOpHash"
                     is_local = False
                 else:
-                    digest_expr = first_arg
+                    digest_expr = resolved_digest
                     is_local = True
-                if "paymasteranddata" in second_arg.lower() or "paymasterdata" in second_arg.lower():
+
+                sig_low = sig_candidate.lower()
+                if "paymasteranddata" in sig_low or "paymasterdata" in sig_low:
                     sig_source = "paymasterAndData"
-                elif "signature" in second_arg.lower():
+                elif "signature" in sig_low:
                     sig_source = "signature"
 
     if not digest_expr:

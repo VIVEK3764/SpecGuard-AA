@@ -1,0 +1,38 @@
+[
+  {
+    "property_id": "CPM001",
+    "template_type": "PAYMASTER",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "success(validateUserOp(op))",
+    "required_condition": "NOT used(op.coupon) AND validCoupon(op)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3m96sJNcofv680y20XSKBkYuc9B\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"CPM001\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"PaymasterRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\",\\\"K\\\":\\\"SessionKey\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon) AND validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM002\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"AuthorizationRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\",\\\"K\\\":\\\"SessionKey\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K] AND notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM003\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"GlobalScopeRole\\\",\\\"bindings\\\":{\\\"tr\\\":\\\"Transaction\\\"},\\\"precondition\\\":\\\"true\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM004\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"NonceRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543157,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 232,\n    \"prompt_tokens\": 396,\n    \"total_tokens\": 628,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  },
+  {
+    "property_id": "CPM003",
+    "template_type": "SCOPE",
+    "target_role": "Account",
+    "bindings": {
+      "validator_function": "validateUserOp",
+      "key_mapping": null,
+      "target_policy_mapping": null,
+      "used_coupon_mapping": null,
+      "sponsor_variable": null,
+      "target_expression": null,
+      "custom_bindings": {}
+    },
+    "precondition": "true",
+    "required_condition": "NOT forbiddenOpcodeExecuted(tr)",
+    "source_chunk_ids": [],
+    "raw_prompt_response": "{\n  \"id\": \"chatcmpl-EC3m96sJNcofv680y20XSKBkYuc9B\",\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"logprobs\": null,\n      \"message\": {\n        \"content\": \"{\\\"properties\\\":[{\\\"property_id\\\":\\\"CPM001\\\",\\\"template_type\\\":\\\"PAYMASTER\\\",\\\"target_role\\\":\\\"PaymasterRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\",\\\"K\\\":\\\"SessionKey\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon) AND validCoupon(op)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM002\\\",\\\"template_type\\\":\\\"AUTH\\\",\\\"target_role\\\":\\\"AuthorizationRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\",\\\"K\\\":\\\"SessionKey\\\"},\\\"precondition\\\":\\\"signedBySessionKey(op, K)\\\",\\\"required_condition\\\":\\\"target(op) == allowedTarget[K] AND notExpired(K)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM003\\\",\\\"template_type\\\":\\\"SCOPE\\\",\\\"target_role\\\":\\\"GlobalScopeRole\\\",\\\"bindings\\\":{\\\"tr\\\":\\\"Transaction\\\"},\\\"precondition\\\":\\\"true\\\",\\\"required_condition\\\":\\\"NOT forbiddenOpcodeExecuted(tr)\\\",\\\"source_chunk_ids\\\":[]},{\\\"property_id\\\":\\\"CPM004\\\",\\\"template_type\\\":\\\"NONCE\\\",\\\"target_role\\\":\\\"NonceRole\\\",\\\"bindings\\\":{\\\"op\\\":\\\"UserOperation\\\"},\\\"precondition\\\":\\\"success(validateUserOp(op))\\\",\\\"required_condition\\\":\\\"NOT used(op.coupon)\\\",\\\"source_chunk_ids\\\":[]}]}\",\n        \"refusal\": null,\n        \"role\": \"assistant\",\n        \"annotations\": [],\n        \"audio\": null,\n        \"function_call\": null,\n        \"tool_calls\": null\n      }\n    }\n  ],\n  \"created\": 1786543157,\n  \"model\": \"gpt-4o-2024-08-06\",\n  \"object\": \"chat.completion\",\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ef6e81073b\",\n  \"usage\": {\n    \"completion_tokens\": 232,\n    \"prompt_tokens\": 396,\n    \"total_tokens\": 628,\n    \"completion_tokens_details\": {\n      \"accepted_prediction_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"reasoning_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    },\n    \"prompt_tokens_details\": {\n      \"audio_tokens\": 0,\n      \"cached_tokens\": 0\n    }\n  }\n}"
+  }
+]

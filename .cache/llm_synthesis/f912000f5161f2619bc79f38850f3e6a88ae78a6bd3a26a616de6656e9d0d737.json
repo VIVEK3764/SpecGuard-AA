@@ -1,0 +1,24 @@
+{
+  "properties": [
+    {
+      "property_id": "PROP-SES-001",
+      "template_type": "SESSION",
+      "target_role": "Account",
+      "bindings": {
+        "validator_function": "validateUserOp",
+        "key_mapping": "sessionKey",
+        "target_policy_mapping": "allowedTarget",
+        "used_coupon_mapping": null,
+        "sponsor_variable": null,
+        "target_expression": null,
+        "custom_bindings": {}
+      },
+      "precondition": "success(validateUserOp(op)) AND memberOf(signer, sessionKey)",
+      "required_condition": "equals(target(op), allowedTarget[signer])",
+      "source_chunk_ids": [
+        "CHUNK-RETRIEVED-001"
+      ],
+      "raw_prompt_response": null
+    }
+  ]
+}
