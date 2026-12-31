@@ -1,0 +1,46 @@
+{
+  "contract_name": "SimpleOwnerAccount",
+  "source_path": "contracts/src/worked_examples/SimpleOwnerAccount.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Account"
+  ],
+  "mechanisms": [
+    "entrypoint_digest"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "SES-004",
+    "SIG-001",
+    "OP-020",
+    "PRE-002",
+    "WEB-005"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-SIG-001",
+      "obligation_id": "SIG-001",
+      "template_type": "AUTH",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzzBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 7.086
+    },
+    {
+      "property_id": "PROP-WEB-005",
+      "obligation_id": "WEB-005",
+      "template_type": "AUTH",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzzBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 6.382
+    }
+  ],
+  "wall_clock_s": 14.898,
+  "config": "full"
+}

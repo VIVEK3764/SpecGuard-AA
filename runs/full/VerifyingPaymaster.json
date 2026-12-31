@@ -1,0 +1,47 @@
+{
+  "contract_name": "VerifyingPaymaster",
+  "source_path": "corpus/d1_contracts/VerifyingPaymaster.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Paymaster"
+  ],
+  "mechanisms": [
+    "local_digest",
+    "time_bound",
+    "postop_handler",
+    "policy_map"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "ORD-003",
+    "PAY-001",
+    "SES-006",
+    "DIG-002",
+    "OP-041"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-PAY-001",
+      "obligation_id": "PAY-001",
+      "template_type": "PAYMASTER",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    },
+    {
+      "property_id": "PROP-DIG-002",
+      "obligation_id": "DIG-002",
+      "template_type": "PAYMASTER",
+      "binding_status": "BIND_AMBIGUOUS",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.001
+    }
+  ],
+  "wall_clock_s": 8.735,
+  "config": "full"
+}

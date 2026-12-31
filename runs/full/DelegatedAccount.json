@@ -1,0 +1,57 @@
+{
+  "contract_name": "DelegatedAccount",
+  "source_path": "corpus/d1_contracts/DelegatedAccount.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Account"
+  ],
+  "mechanisms": [
+    "delegated_key_set",
+    "external_call_in_validation",
+    "policy_map"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "ORD-001",
+    "SES-001",
+    "DIG-004",
+    "OP-041",
+    "WEB-006"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-ORD-001",
+      "obligation_id": "ORD-001",
+      "template_type": "SIM",
+      "binding_status": "RESOLVED",
+      "backend": "DifferentialSimBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 7.7
+    },
+    {
+      "property_id": "PROP-SES-001",
+      "obligation_id": "SES-001",
+      "template_type": "AUTH",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.001
+    },
+    {
+      "property_id": "PROP-OP-041",
+      "obligation_id": "OP-041",
+      "template_type": "SCOPE",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    }
+  ],
+  "wall_clock_s": 9.698,
+  "config": "full"
+}

@@ -49,7 +49,7 @@ def load_corpus(corpus_dir: str = "corpus") -> List[CorpusChunk]:
         return chunks
 
     for root, dirs, files in os.walk(corpus_dir):
-        if "phase_d" in root:
+        if "phase_d" in root or "d1_contracts" in root:
             continue
         for f in files:
             if f.endswith(".json") and f != "MANIFEST.json" and not f.startswith("d1_") and not f.startswith("d2_") and not f.startswith("d3_"):

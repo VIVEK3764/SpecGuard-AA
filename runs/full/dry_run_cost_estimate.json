@@ -3,39 +3,59 @@
   "tokenizer": "estimate:chars/4",
   "contracts_measured": [
     {
-      "contract": "SimpleOwnerAccount",
-      "path": "contracts/src/worked_examples/SimpleOwnerAccount.sol",
+      "contract": "SessionAccount",
+      "path": "corpus/d1_contracts/SessionAccount.sol",
       "retrieved_chunks": 9,
-      "calls_per_contract": 8,
-      "input_tokens_total": 12368,
-      "input_tokens_per_call_avg": 1546.0,
+      "calls_per_contract": 10,
+      "input_tokens_total": 16640,
+      "input_tokens_per_call_avg": 1664.0,
       "tokenizer": "estimate:chars/4",
-      "wall_clock_s": 1.601
+      "wall_clock_s": 1.298
+    },
+    {
+      "contract": "ExpirySessionAccount",
+      "path": "corpus/d1_contracts/ExpirySessionAccount.sol",
+      "retrieved_chunks": 9,
+      "calls_per_contract": 7,
+      "input_tokens_total": 12110,
+      "input_tokens_per_call_avg": 1730.0,
+      "tokenizer": "estimate:chars/4",
+      "wall_clock_s": 1.657
     },
     {
       "contract": "DelegatedAccount",
-      "path": "contracts/src/worked_examples/DelegatedAccount.sol",
+      "path": "corpus/d1_contracts/DelegatedAccount.sol",
       "retrieved_chunks": 9,
       "calls_per_contract": 7,
       "input_tokens_total": 11955,
       "input_tokens_per_call_avg": 1707.9,
       "tokenizer": "estimate:chars/4",
-      "wall_clock_s": 1.694
+      "wall_clock_s": 2.369
     },
     {
       "contract": "CouponPaymaster",
-      "path": "contracts/src/worked_examples/CouponPaymaster.sol",
+      "path": "corpus/d1_contracts/CouponPaymaster.sol",
       "retrieved_chunks": 9,
       "calls_per_contract": 17,
       "input_tokens_total": 26688,
       "input_tokens_per_call_avg": 1569.9,
       "tokenizer": "estimate:chars/4",
-      "wall_clock_s": 1.302
+      "wall_clock_s": 1.46
+    },
+    {
+      "contract": "VerifyingPaymaster",
+      "path": "corpus/d1_contracts/VerifyingPaymaster.sol",
+      "retrieved_chunks": 9,
+      "calls_per_contract": 15,
+      "input_tokens_total": 23894,
+      "input_tokens_per_call_avg": 1592.9,
+      "tokenizer": "estimate:chars/4",
+      "wall_clock_s": 2.124
     }
   ],
-  "avg_calls_per_contract": 10.7,
-  "avg_input_tokens_per_contract": 17003.7,
-  "projected_24_d1_calls": 256,
-  "projected_24_d1_input_tokens": 408088,
+  "avg_calls_per_contract": 11.2,
+  "avg_input_tokens_per_contract": 18257.4,
+  "projected_24_d1_calls": 269,
+  "projected_24_d1_input_tokens": 438178,
   "note": "Multiply projected_24_d1_input_tokens by the number of paid configurations that change retrieval (full, B1, B2, B3/A1, A2, A3)."
 }

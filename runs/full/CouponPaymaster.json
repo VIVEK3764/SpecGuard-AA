@@ -1,0 +1,47 @@
+{
+  "contract_name": "CouponPaymaster",
+  "source_path": "corpus/d1_contracts/CouponPaymaster.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Paymaster"
+  ],
+  "mechanisms": [
+    "local_digest",
+    "consumed_set",
+    "postop_handler"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "ORD-003",
+    "PAY-001",
+    "DIG-002",
+    "OP-041",
+    "STO-010"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-PAY-001",
+      "obligation_id": "PAY-001",
+      "template_type": "PAYMASTER",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    },
+    {
+      "property_id": "PROP-DIG-002",
+      "obligation_id": "DIG-002",
+      "template_type": "PAYMASTER",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzz",
+      "outcome": "VIOLATED",
+      "artifact_path": "contracts/test/artifacts\\PROP_DIG_002\\forge_run.log",
+      "error_message": "VIOLATION [PROP-DIG-002]: validatePaymasterUserOp accepted replayed coupon (usedCoupon)",
+      "wall_clock_s": 8.094
+    }
+  ],
+  "wall_clock_s": 9.618,
+  "config": "full"
+}

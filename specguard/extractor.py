@@ -48,6 +48,10 @@ def extract_facts(solidity_path: str, target_contract_name: Optional[str] = None
     slither = Slither(abs_path)
 
     target_contract: Optional[Contract] = None
+    stem = os.path.splitext(os.path.basename(abs_path))[0]
+    norm_abs = os.path.normcase(os.path.abspath(abs_path))
+    fallback_in_file: Optional[Contract] = None
+    fallback_any: Optional[Contract] = None
     for c in slither.contracts:
         if c.is_interface or c.is_library:
             continue
@@ -56,7 +60,17 @@ def extract_facts(solidity_path: str, target_contract_name: Optional[str] = None
                 target_contract = c
                 break
         else:
-            target_contract = c
+            if c.name == stem:
+                target_contract = c
+                break
+            sm = getattr(c, "source_mapping", None)
+            fn_obj = getattr(sm, "filename", None) if sm else None
+            c_abs = getattr(fn_obj, "absolute", None) if fn_obj else None
+            if c_abs and os.path.normcase(os.path.abspath(c_abs)) == norm_abs:
+                fallback_in_file = c
+            fallback_any = c
+    if not target_contract and not target_contract_name:
+        target_contract = fallback_in_file or fallback_any
 
     if not target_contract:
         raise ValueError(f"No non-interface contract found in {solidity_path}")

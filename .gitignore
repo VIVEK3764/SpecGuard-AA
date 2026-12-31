@@ -18,7 +18,6 @@ cache_forge/
 
 # Generated test harnesses (produced at runtime by backends — not source-controlled)
 contracts/test/generated/
-contracts/test/reproductions/
 contracts/src/generated/
 
 # Scratch directory & temporary cloned repos

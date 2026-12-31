@@ -25,6 +25,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(ROOT_DIR / ".env")
+except Exception:
+    pass
+
 # Ensure Foundry binaries are visible when available locally
 _foundry_bin = os.path.expanduser("~/.foundry/bin")
 if os.path.isdir(_foundry_bin) and _foundry_bin not in os.environ.get("PATH", ""):
@@ -176,6 +182,51 @@ def _run_dry_run(contracts: List[str], config: str, corpus_dir: Path, out_dir: P
     return 0
 
 
+def _load_inventory_statements() -> Dict[str, str]:
+    """Parse real obligation ID -> statement pairs from corpus/obligation_inventory.md."""
+    inv_path = ROOT_DIR / "corpus" / "obligation_inventory.md"
+    if not inv_path.exists():
+        return {}
+    import re
+    txt = inv_path.read_text(encoding="utf-8")
+    out: Dict[str, str] = {}
+    for oid, stmt in re.findall(r"\|\s*`([A-Z]+-\d+)`\s*\|\s*([^|\n]+)\|", txt):
+        if oid not in out:
+            out[oid] = stmt.strip()
+    return out
+
+
+def _select_obligations_for_contract(
+    retrieved_chunks, inv_statements: Dict[str, str], max_obligations: int = 5
+) -> List[Dict[str, str]]:
+    """Select up to max_obligations distinct-family obligations linked in retrieved chunks."""
+    # Prefer families with backend reachability and bundle/policy relevance
+    priority_fams = ["ORD", "PAY", "SES", "DIG", "SIG", "OP", "STO", "AUTH", "MOD"]
+    by_fam: Dict[str, List[str]] = {}
+    for c in retrieved_chunks:
+        for oid in getattr(c, "obligation_ids", []) or []:
+            fam = oid.split("-", 1)[0]
+            by_fam.setdefault(fam, [])
+            if oid not in by_fam[fam]:
+                by_fam[fam].append(oid)
+
+    picked: List[str] = []
+    # First pass: one per family in priority order
+    for fam in priority_fams + sorted(by_fam.keys()):
+        if fam in by_fam and by_fam[fam]:
+            cand = by_fam[fam][0]
+            if cand not in picked:
+                picked.append(cand)
+        if len(picked) >= max_obligations:
+            break
+    if not picked:
+        return [{"id": "OBL-AA-001", "statement": "An authorized signature must authenticate the user operation."}]
+    return [
+        {"id": oid, "statement": inv_statements.get(oid, f"Normative ERC-4337/ERC-7562 obligation {oid}.")}
+        for oid in picked
+    ]
+
+
 def _run_contract(
     sol_path: str,
     retriever: HybridRetriever,
@@ -183,55 +234,65 @@ def _run_contract(
     binder: NormalizerAndBinder,
     dispatcher: BackendDispatcher,
     live: bool,
+    inv_statements: Dict[str, str],
+    max_obligations: int = 5,
 ) -> Dict[str, Any]:
     t0 = time.time()
     facts = extract_facts(sol_path)
     queries = build_queries(facts)
     retrieved = retriever.retrieve_all_for_contract(queries, facts)
+    obligations = _select_obligations_for_contract(retrieved, inv_statements, max_obligations=max_obligations)
 
     entries_out: List[Dict[str, Any]] = []
-    synthesis_error = None
-    try:
-        raw_props = synthesizer.synthesize(facts, retrieved, force_live=live)
-    except Exception as exc:
-        raw_props = []
-        synthesis_error = str(exc)
+    synthesis_errors: List[str] = []
+    for ob in obligations:
+        try:
+            raw_props = synthesizer.synthesize(
+                facts,
+                retrieved,
+                force_live=live,
+                obligation_id=ob["id"],
+                obligation_statement=ob["statement"],
+            )
+        except Exception as exc:
+            synthesis_errors.append(f"{ob['id']}: {exc}")
+            continue
 
-    for p in raw_props:
-        p_t0 = time.time()
-        bound_res, reason = binder.process_with_reason(p, facts, retrieved)
-        if not bound_res:
+        for p in raw_props:
+            p_t0 = time.time()
+            bound_res, reason = binder.process_with_reason(p, facts, retrieved)
+            if not bound_res:
+                entries_out.append(
+                    {
+                        "property_id": p.property_id,
+                        "obligation_id": ob["id"],
+                        "template_type": p.template_type.value,
+                        "binding_status": reason,
+                        "backend": None,
+                        "outcome": Outcome.UNVALIDATABLE.value,
+                        "artifact_path": None,
+                        "wall_clock_s": round(time.time() - p_t0, 3),
+                    }
+                )
+                continue
+
+            norm_prop, binding = bound_res
+            backends = dispatcher.dispatch_map.get(norm_prop.template_type, [dispatcher.fuzz_backend])
+            backend_name = backends[0].__class__.__name__ if backends else "Dispatcher"
+            res = dispatcher.validate_property(norm_prop, binding, facts)
             entries_out.append(
                 {
-                    "property_id": p.property_id,
-                    "obligation_id": p.property_id,
-                    "template_type": p.template_type.value,
-                    "binding_status": reason,
-                    "backend": None,
-                    "outcome": Outcome.UNVALIDATABLE.value,
-                    "artifact_path": None,
+                    "property_id": norm_prop.property_id,
+                    "obligation_id": ob["id"],
+                    "template_type": norm_prop.template_type.value,
+                    "binding_status": binding.status.value,
+                    "backend": res.backend or backend_name,
+                    "outcome": res.outcome.value,
+                    "artifact_path": res.raw_artifact_path,
+                    "error_message": res.error_message,
                     "wall_clock_s": round(time.time() - p_t0, 3),
                 }
             )
-            continue
-
-        norm_prop, binding = bound_res
-        backends = dispatcher.dispatch_map.get(norm_prop.template_type, [dispatcher.fuzz_backend])
-        backend_name = backends[0].__class__.__name__ if backends else "Dispatcher"
-        res = dispatcher.validate_property(norm_prop, binding, facts)
-        entries_out.append(
-            {
-                "property_id": norm_prop.property_id,
-                "obligation_id": res.failing_obligation_id or norm_prop.property_id,
-                "template_type": norm_prop.template_type.value,
-                "binding_status": binding.status.value,
-                "backend": res.backend or backend_name,
-                "outcome": res.outcome.value,
-                "artifact_path": res.raw_artifact_path,
-                "error_message": res.error_message,
-                "wall_clock_s": round(time.time() - p_t0, 3),
-            }
-        )
 
     return {
         "contract_name": facts.contract_name,
@@ -240,7 +301,8 @@ def _run_contract(
         "roles": [r.value for r in facts.roles],
         "mechanisms": [m.tag for m in facts.mechanism_tags],
         "retrieved_chunk_count": len(retrieved),
-        "synthesis_error": synthesis_error,
+        "obligations_queried": [ob["id"] for ob in obligations],
+        "synthesis_error": "; ".join(synthesis_errors) if synthesis_errors else None,
         "properties": entries_out,
         "wall_clock_s": round(time.time() - t0, 3),
     }
@@ -255,6 +317,7 @@ def main() -> int:
     parser.add_argument("--no-live", action="store_true", help="Cache-only mode (default).")
     parser.add_argument("--force", action="store_true", help="Re-run even if transcript already exists.")
     parser.add_argument("--dry-run", action="store_true", help="Estimate calls & input tokens without calling any LLM.")
+    parser.add_argument("--max-obligations", type=int, default=5, help="Max distinct-family obligations synthesized per contract (default 5).")
     parser.add_argument("--corpus-dir", default="corpus")
     parser.add_argument("--out-dir", default="runs")
     args = parser.parse_args()
@@ -274,9 +337,12 @@ def main() -> int:
     synthesizer = PropertySynthesizer(live=live)
     binder = NormalizerAndBinder()
     dispatcher = BackendDispatcher()
+    inv_statements = _load_inventory_statements()
 
     skipped = 0
     processed = 0
+    type_counts: Dict[str, int] = {}
+    outcome_counts: Dict[str, int] = {}
 
     for sol_path in args.contracts:
         stem = Path(sol_path).stem
@@ -290,16 +356,33 @@ def main() -> int:
             break
 
         print(f"[RUN]  {sol_path} (config={args.config}, live={live})")
-        transcript = _run_contract(sol_path, retriever, synthesizer, binder, dispatcher, live=live)
+        transcript = _run_contract(
+            sol_path,
+            retriever,
+            synthesizer,
+            binder,
+            dispatcher,
+            live=live,
+            inv_statements=inv_statements,
+            max_obligations=args.max_obligations,
+        )
         transcript["config"] = args.config
         transcript_path.write_text(json.dumps(transcript, indent=2), encoding="utf-8")
+        for pr in transcript["properties"]:
+            tt = pr.get("template_type", "UNKNOWN")
+            oc = pr.get("outcome", "UNKNOWN")
+            type_counts[tt] = type_counts.get(tt, 0) + 1
+            outcome_counts[oc] = outcome_counts.get(oc, 0) + 1
         print(
-            f"[DONE] {transcript_path} | props={len(transcript['properties'])} "
+            f"[DONE] {transcript_path} | obs={transcript.get('obligations_queried')} "
+            f"| props={len(transcript['properties'])} "
             f"| err={transcript['synthesis_error']} | t={transcript['wall_clock_s']}s"
         )
         processed += 1
 
     print(f"\nBatch summary: processed={processed}, skipped={skipped}, config={args.config}")
+    print(f"template_type distribution: {type_counts}")
+    print(f"outcome distribution      : {outcome_counts}")
     return 0
 
 

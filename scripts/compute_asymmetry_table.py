@@ -32,7 +32,8 @@ def main() -> None:
             "Re-run this script once `d2_ground_truth_verified.json` (97/77/19) is committed (Task 2.1)."
         )
 
-    d2 = json.loads(d2_path.read_text(encoding="utf-8"))
+    d2_raw = json.loads(d2_path.read_text(encoding="utf-8"))
+    d2 = d2_raw["findings"] if isinstance(d2_raw, dict) and "findings" in d2_raw else d2_raw
     d1_obs: Counter[str] = Counter()
     d1_abs: Counter[str] = Counter()
     for oid in d1["contracts"][0]["labels"]:

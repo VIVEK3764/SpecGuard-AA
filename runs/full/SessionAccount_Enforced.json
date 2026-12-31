@@ -1,0 +1,68 @@
+{
+  "contract_name": "SessionAccount_Enforced",
+  "source_path": "contracts/src/worked_examples/SessionAccount_Enforced.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Account"
+  ],
+  "mechanisms": [
+    "delegated_key_set",
+    "entrypoint_digest",
+    "policy_map"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "ORD-001",
+    "PAY-004",
+    "SES-004",
+    "DIG-003",
+    "SIG-003"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-ORD-001",
+      "obligation_id": "ORD-001",
+      "template_type": "SIM",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    },
+    {
+      "property_id": "PROP-SES-004",
+      "obligation_id": "SES-004",
+      "template_type": "SESSION",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    },
+    {
+      "property_id": "PROP-DIG-003",
+      "obligation_id": "DIG-003",
+      "template_type": "NONCE",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzzBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 7.326
+    },
+    {
+      "property_id": "PROP-SIG-003",
+      "obligation_id": "SIG-003",
+      "template_type": "AUTH",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzzBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 6.987
+    }
+  ],
+  "wall_clock_s": 16.733,
+  "config": "full"
+}

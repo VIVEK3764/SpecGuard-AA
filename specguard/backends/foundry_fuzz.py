@@ -195,6 +195,15 @@ class FoundryFuzzBackend(ValidationBackend):
             # Rule B: Parse structured JSON output, never inspect stdout substrings.
             json_data = self._extract_json(result.stdout)
             if json_data is None:
+                # Preserve failing harness in per-property artifact dir and remove from shared
+                # test_dir so one uncompilable harness cannot poison subsequent Forge runs.
+                try:
+                    with open(os.path.join(artifact_prop_dir, f"{contract_test_name}.t.sol"), "w", encoding="utf-8") as hf:
+                        hf.write(harness_code)
+                    if os.path.exists(test_file_path):
+                        os.remove(test_file_path)
+                except OSError:
+                    pass
                 return ValidationResult(
                     outcome=Outcome.HARNESS_ERROR,
                     backend="FoundryFuzz",
@@ -994,7 +1003,15 @@ contract Test_{clean_id} is Test {{
             return f'import "../../src/{contract_name}.sol";'
 
         norm_path = source_path.replace("\\", "/")
-        if "contracts/" in norm_path:
+        if "/contracts/src/" in f"/{norm_path}":
+            rel = norm_path.split("contracts/", 1)[-1]
+            return f'import "../../{rel}";'
+        if os.path.exists(source_path):
+            rel = os.path.relpath(
+                os.path.abspath(source_path), os.path.abspath("contracts/test/generated")
+            ).replace("\\", "/")
+            return f'import "{rel}";'
+        if norm_path.startswith("contracts/") or "/contracts/" in norm_path:
             rel = norm_path.split("contracts/", 1)[-1]
             return f'import "../../{rel}";'
         return f'import "../../src/{contract_name}.sol";'

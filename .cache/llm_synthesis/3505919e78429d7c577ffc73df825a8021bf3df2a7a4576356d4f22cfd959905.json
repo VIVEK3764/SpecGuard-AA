@@ -1,0 +1,33 @@
+{
+  "properties": [
+    {
+      "property_id": "PROP-DIG-003",
+      "template_type": "NONCE",
+      "target_role": "Account",
+      "bindings": {
+        "validator_function": "validateUserOp",
+        "key_mapping": null,
+        "target_policy_mapping": null,
+        "used_coupon_mapping": null,
+        "sponsor_variable": null,
+        "target_expression": null,
+        "custom_bindings": {},
+        "path_id": null,
+        "symbol_bindings": {},
+        "protocol_version": "0.7",
+        "execution_interface": "CLASSIC",
+        "admin_setup": null,
+        "admin_setups": [],
+        "acceptance_path": null,
+        "status": "RESOLVED"
+      },
+      "precondition": "success(validateUserOp(op))",
+      "required_condition": "commits(entrypoint_digest(op), op.nonce)",
+      "source_chunk_ids": [
+        "AUDIT-PASHOVAUDITS-1199-DESC",
+        "AUDIT-PASHOVAUDITS-2471-DESC"
+      ],
+      "raw_prompt_response": null
+    }
+  ]
+}

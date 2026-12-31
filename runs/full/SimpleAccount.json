@@ -1,0 +1,44 @@
+{
+  "contract_name": "SimpleAccount",
+  "source_path": "lib/account-abstraction/contracts/samples/SimpleAccount.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Account"
+  ],
+  "mechanisms": [],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "ORD-001",
+    "SES-004",
+    "DIG-003",
+    "SIG-001",
+    "OP-041"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-ORD-001",
+      "obligation_id": "ORD-001",
+      "template_type": "SIM",
+      "binding_status": "RESOLVED",
+      "backend": "DifferentialSimBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 8.09
+    },
+    {
+      "property_id": "PROP-SIG-001",
+      "obligation_id": "SIG-001",
+      "template_type": "AUTH",
+      "binding_status": "RESOLVED",
+      "backend": "FoundryFuzzBackend",
+      "outcome": "HELD",
+      "artifact_path": null,
+      "error_message": null,
+      "wall_clock_s": 6.754
+    }
+  ],
+  "wall_clock_s": 17.443,
+  "config": "full"
+}

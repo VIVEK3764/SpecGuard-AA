@@ -1,0 +1,30 @@
+{
+  "properties": [
+    {
+      "property_id": "PROP-ORD-001",
+      "template_type": "SIM",
+      "target_role": "Account",
+      "bindings": {
+        "validator_function": "validateUserOp",
+        "key_mapping": null,
+        "target_policy_mapping": null,
+        "used_coupon_mapping": null,
+        "sponsor_variable": null,
+        "target_expression": null,
+        "custom_bindings": {},
+        "path_id": null,
+        "symbol_bindings": {},
+        "protocol_version": "0.7",
+        "execution_interface": "CLASSIC",
+        "admin_setup": null,
+        "admin_setups": [],
+        "acceptance_path": null,
+        "status": "RESOLVED"
+      },
+      "precondition": "success(validateUserOp(op))",
+      "required_condition": "memberOf(op.key, sessionKey) AND NOT memberOf(op.key, sessionKey) AFTER execute(op)",
+      "source_chunk_ids": [],
+      "raw_prompt_response": null
+    }
+  ]
+}

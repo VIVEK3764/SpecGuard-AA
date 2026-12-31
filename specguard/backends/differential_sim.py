@@ -116,7 +116,7 @@ contract Test_BundleDiff_{clean_id} is Test {{
     function setUp() public {{
         entryPoint = new EntryPointSimulations();
         (sponsor, sponsorPk) = makeAddrAndKey("sponsor");
-        paymaster = new {contract_name}(address(entryPoint), sponsor);
+        paymaster = new {contract_name}({ctor_args});
 
         // Fund paymaster deposit via EntryPoint (works for all IPaymaster contracts)
         vm.deal(address(this), 100 ether);
@@ -209,7 +209,15 @@ def _resolve_relative_import(source_path: str, contract_name: str) -> str:
     if not source_path:
         return f'import "../../src/worked_examples/{contract_name}.sol";'
     norm_path = source_path.replace("\\", "/")
-    if "contracts/" in norm_path:
+    if "/contracts/src/" in f"/{norm_path}":
+        rel = norm_path.split("contracts/", 1)[-1]
+        return f'import "../../{rel}";'
+    if os.path.exists(source_path):
+        rel = os.path.relpath(
+            os.path.abspath(source_path), os.path.abspath("contracts/test/generated")
+        ).replace("\\", "/")
+        return f'import "{rel}";'
+    if norm_path.startswith("contracts/") or "/contracts/" in norm_path:
         rel = norm_path.split("contracts/", 1)[-1]
         return f'import "../../{rel}";'
     return f'import "../../src/worked_examples/{contract_name}.sol";'
@@ -237,11 +245,19 @@ def _generate_harness(
     bound_resource: str = "usedCoupon",
     protocol_version: ProtocolVersion = ProtocolVersion.V0_7,
     acceptance_path: Optional[AcceptancePath] = None,
+    constructor_params: Optional[List[Dict[str, str]]] = None,
 ) -> str:
     if bundle_size < 2:
         bundle_size = 2
 
     import_statement = _resolve_relative_import(source_path, contract_name)
+    ep_arg = "address(entryPoint)"
+    if constructor_params and "ientrypoint" in (constructor_params[0].get("type") or "").lower():
+        ep_arg = "IEntryPoint(address(entryPoint))"
+    if constructor_params and len(constructor_params) == 1:
+        ctor_args = ep_arg
+    else:
+        ctor_args = f"{ep_arg}, sponsor"
     accessors = get_version_accessors(protocol_version)
     pm_data_expr = accessors.format_paymaster_and_data(
         "address(paymaster)", "resourceHash", ver_gas=300_000, post_gas=100_000
@@ -270,6 +286,7 @@ def _generate_harness(
         paymaster_prefix_len=accessors.paymaster_prefix_len,
         sig_setup_block=sig_setup_block,
         deposit_note="depositBefore - depositAfter",
+        ctor_args=ctor_args,
     )
 
 
@@ -501,6 +518,7 @@ class DifferentialSimBackend(ValidationBackend):
             bound_resource=bound_resource,
             protocol_version=binding.protocol_version or facts.protocol_version,
             acceptance_path=binding.acceptance_path,
+            constructor_params=facts.constructor_params,
         )
 
         contract_test_name = f"Test_BundleDiff_{clean_id}"
@@ -533,6 +551,15 @@ class DifferentialSimBackend(ValidationBackend):
 
             json_data = _extract_json(result.stdout or "")
             if json_data is None:
+                # Preserve failing harness in per-property artifact dir and remove from shared
+                # test_dir so one uncompilable harness cannot poison subsequent Forge runs.
+                try:
+                    with open(os.path.join(artifact_prop_dir, f"{contract_test_name}.t.sol"), "w", encoding="utf-8") as hf:
+                        hf.write(harness_code)
+                    if os.path.exists(test_file_path):
+                        os.remove(test_file_path)
+                except OSError:
+                    pass
                 return ValidationResult(
                     outcome=Outcome.HARNESS_ERROR,
                     backend=self.BACKEND_NAME,

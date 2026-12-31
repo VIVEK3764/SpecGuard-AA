@@ -1,0 +1,32 @@
+{
+  "properties": [
+    {
+      "property_id": "PROP-OP-041",
+      "template_type": "PAYMASTER",
+      "target_role": "Paymaster",
+      "bindings": {
+        "validator_function": "validatePaymasterUserOp",
+        "key_mapping": null,
+        "target_policy_mapping": null,
+        "used_coupon_mapping": null,
+        "sponsor_variable": null,
+        "target_expression": null,
+        "custom_bindings": {},
+        "path_id": null,
+        "symbol_bindings": {},
+        "protocol_version": "0.7",
+        "execution_interface": "CLASSIC",
+        "admin_setup": null,
+        "admin_setups": [],
+        "acceptance_path": null,
+        "status": "RESOLVED"
+      },
+      "precondition": "success(validatePaymasterUserOp(op))",
+      "required_condition": "NOT executes(trace, 'EXTCODE*') AND NOT executes(trace, '*CALL')",
+      "source_chunk_ids": [
+        "ERC4337-SPEC-021"
+      ],
+      "raw_prompt_response": null
+    }
+  ]
+}

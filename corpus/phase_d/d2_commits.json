@@ -1,0 +1,1752 @@
+[
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "2686012c743f222b61b19b9435016117d59b7d5e",
+  "vulnerable_commit": "4ea42482115c9a5dd51250a88904aa298aaee465",
+  "subject": "add audit report"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "4ea42482115c9a5dd51250a88904aa298aaee465",
+  "vulnerable_commit": "210c26ac387e65ad2204a04a4af32312136e27b4",
+  "subject": "fix  Potential risks of not using real-time prices"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "210c26ac387e65ad2204a04a4af32312136e27b4",
+  "vulnerable_commit": "49d33af1b24e612a8496f807d4a23f5f2bb842f5",
+  "subject": "fix Incorrect fee amount charged"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "49d33af1b24e612a8496f807d4a23f5f2bb842f5",
+  "vulnerable_commit": "043c99b5a4083f5788111f087a1498b180a42652",
+  "subject": "fix Potential risk of Paymaster funds being drained"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "b70cdec5421a58381441798819e535932036863f",
+  "vulnerable_commit": "4213c373ce85efeea4967130502aa736c092e1c4",
+  "subject": "fix applyChange2FA operation did not check whether pending2FAAddr existed"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "caf7e49e7fedaf2d1730b06c80104a8a0aa61f49",
+  "vulnerable_commit": "db422fa4942869f4b971772fa023b6c8c50ceb60",
+  "subject": "1271 sign fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "b78daf9e677fc219cc57a3e4d1fe35849bbc3a30",
+  "vulnerable_commit": "ca8ec45172036785204c93a537876323f273ca60",
+  "subject": "1271 validator fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "87dee7309e9f1c906e88fc8ecb79c7077b2f4888",
+  "vulnerable_commit": "c5415119e133cfa0760a3b8cc5d98a4a712956f6",
+  "subject": "Fix some issues"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "58590be48da19376dc3b2056e5167e73e042d98d",
+  "vulnerable_commit": "9e372d198df534c8d022f611a134ad53f82bf311",
+  "subject": "keystore fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "9e372d198df534c8d022f611a134ad53f82bf311",
+  "vulnerable_commit": "03ed193a7f9cf7c8a8e656e923ecfa016bbde539",
+  "subject": "bug fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "03119580632f29f4e33ae42644cb18dcab12c155",
+  "vulnerable_commit": "525169d0031aa50bf09f6b24f0b44b85d67c57e2",
+  "subject": "Bugfix: Avoid attack of appending bytes to the signature"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "23c351e29c352c662a28edcbd5c961cd6ab60738",
+  "vulnerable_commit": "55e95348498cad59a5c51965a401c4b65d718d09",
+  "subject": "add block scope in keystore to fix wired verification error on etherscan"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "1cefb2e50d6cf28d71e1b29e5a151ec451df64e7",
+  "vulnerable_commit": "f05e0ed096cead18b2307c0069b23b68f9cb85fc",
+  "subject": "avoid signature length attack"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "c29e383dddc62a6085960c32658c5761aeb15637",
+  "vulnerable_commit": "8566b107feb8a8af28fd0d6e5edac72677c39cc8",
+  "subject": "fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "9ff366b83f5569b6943907a4ea15a91c6d49860c",
+  "vulnerable_commit": "f1abc33660bb956dcdc8e1666fced4662015189b",
+  "subject": "Fix \"invalid extension node\" error in Merkle Patricia Verifier"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "d19949d8bbf03e6101353df685d928abe372ad91",
+  "vulnerable_commit": "128aeeb54ac8a72b6cf2c2c1a8b5f41ad6b7b86d",
+  "subject": "Fix `Network.Mainnet` return when chainId is unknown"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "c0df415b4a81a436e6d1bd558eb65f0a19b594ca",
+  "vulnerable_commit": "eac5ba4a234e4a98df0baf1ab82c4d6c67e2f437",
+  "subject": "\ud83d\udd12\ufe0f Fix security issue : Plugin.guardHookData"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "eac5ba4a234e4a98df0baf1ab82c4d6c67e2f437",
+  "vulnerable_commit": "e583440936e399376b5011f3ab1fcd27b1567753",
+  "subject": "\ud83d\udc1b Fix a Simple2FA bug"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "0f0db3e4b997071b5e523a9de028550e218a48a2",
+  "vulnerable_commit": "38a9748943105cb20d175247f68fcb1310c01e80",
+  "subject": "\ud83d\udc1b Fix bug in  _isExecutionManager & _isInModule"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "09601293bcc513c9fa19f5b26aa77f31af9f58d5",
+  "vulnerable_commit": "ed1ac44f4a5ded329c36c58d13872ee4e4d489df",
+  "subject": "\u270f\ufe0f FIX - view -> pure"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "39bce1da16eec9bcf5a5367c9e68cb9cd4501607",
+  "vulnerable_commit": "a4a45c3c15a3691c8828b07affa6405927f000e1",
+  "subject": "Update SecurityControlModule.t.sol"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "ac35bf51e1d78b5225cae52761927189f97390b5",
+  "vulnerable_commit": "99370678e0e35c99b11b23b053be5bf98f0572ce",
+  "subject": "add ModuleManager.initDefaultModuleManager & Fixed some bugs in SecurityControlModule"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "c21e23cc5e412cf50adb3219469d9e2bf35c1c61",
+  "vulnerable_commit": "6c3a37c2f95ac193ae5439b2c29e7bcb37dcf8d0",
+  "subject": "update SecurityControlModule"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "7f5fd3af5865da8208535ee6842e3ea477d396d7",
+  "vulnerable_commit": "8f68740fa4aefd1f2fd17f8456fae682649569b5",
+  "subject": "Fix bug in `isValidSignature`"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "0b8868a5aa341b5d3d96cbd154a3f6145bb92f72",
+  "vulnerable_commit": "60c9ad6a549c6658963b30b29d14e7348d27a67e",
+  "subject": "Avoid `exec` re-entry attack and allowed module call `exec`"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "78673228fb398e77a505764f9e4d76b11c988b68",
+  "vulnerable_commit": "6ea3cb688ca1a68041855c93cf561677f0c30f50",
+  "subject": "fix: lib fix"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "ac040574f01acb8575e7801b498ac2e863b46d97",
+  "vulnerable_commit": "9c73517f8f3f8670845722b84fbc1543c6afaeaf",
+  "subject": "Fix ERC20 transfer"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "d36de9e8aadcf725b7618a204d77e1f4c1454a91",
+  "vulnerable_commit": "d9f63017a3ba8193a14c1deb72fb1d2af2d29009",
+  "subject": "fix: make entrypoint bytecode identicial with infinitism release version 0.5.0"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "37129fabc8cb8aee310b67b31671d9e077ac861d",
+  "vulnerable_commit": "905cfe4e7aa301b7bae62e61c8a622f9ba10514d",
+  "subject": "Fix the guardian logic bug"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "54a04249f3a36c8b783133cf3273d05dccb0312c",
+  "vulnerable_commit": "b962f6365e3f222477f9b332ba879b16a35bf66f",
+  "subject": "fix: supportsInterface call error & rename contract to soulwallet"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "3c2b40cf030e077f386b0c3feee75a947614baf7",
+  "vulnerable_commit": "999156fc6f5bee6e7d2293f8ed043bdb95470884",
+  "subject": "fix empty paymaster"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "7387df82cd3c64a6b15432d6cbb2dba8af0bfa65",
+  "vulnerable_commit": "2fc571fc7996ef4000d5c4c987756a9585ed73e8",
+  "subject": "fix: batch call with value"
+ },
+ {
+  "project": "SoulWallet",
+  "repo": "soul-wallet-contract",
+  "fixed_commit": "c4cd6c6da235e2d19e54cc4f8e75111bc0d15950",
+  "vulnerable_commit": "e3a05176471a7ebd2a713ef43e7a9ae43692b433",
+  "subject": "guardian signature bug fix"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "3ec9fcd239454e6f97a8dfd2a6b175d489d50795",
+  "vulnerable_commit": "37796356453c1f4ea151745893a973fe8c9d48ce",
+  "subject": "fix: audit batch 1 - 3 HIGH / 1 MEDIUM / 3 LOW (kernel side) (#54)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "a8362744e8fa4e271f99175bf6a10b5867855fe8",
+  "vulnerable_commit": "d4a0df3529c7f96435f9cd5806a77e6e8d6c9293",
+  "subject": "fix: intersectValidationData to not override the aggregator (#32)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "d4a0df3529c7f96435f9cd5806a77e6e8d6c9293",
+  "vulnerable_commit": "5fbfcaa762188157ef240cfa6c950a6dba9c589f",
+  "subject": "fix: forward the msg.value to factory (#34)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "5fbfcaa762188157ef240cfa6c950a6dba9c589f",
+  "vulnerable_commit": "36db28948c62f292c2f68fb8d2c8cebb76fd2b76",
+  "subject": "fix: _setRoot to check vType (#38)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "20cce05b2c35b5b10a51e4eccd6b0e3694e1cf93",
+  "vulnerable_commit": "9d820af81790d6062605666fe0a29160c6041c1a",
+  "subject": "fix: signature bypass update (#30)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "9d820af81790d6062605666fe0a29160c6041c1a",
+  "vulnerable_commit": "f164bc74e9e6842520ea729c7980f432400381d4",
+  "subject": "fix: _checkNonce reverts (#39)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "f164bc74e9e6842520ea729c7980f432400381d4",
+  "vulnerable_commit": "8705be4000c15e91243a61f0f082b043aaa23b25",
+  "subject": "fix: policy does not accept hook/selector info when being installed and if it's only policies that are installed, permission is not valid (#36)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "c3ec2b1b96ff71490c485e86c5072c1274f8e987",
+  "vulnerable_commit": "abf2b607ac33f2708f73c2833dc063230bdfbecf",
+  "subject": "fix: added nonce to prevent signature replay (#29)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "abf2b607ac33f2708f73c2833dc063230bdfbecf",
+  "vulnerable_commit": "b0edee20387bddd89934c61844522e3dda667bde",
+  "subject": "fix: LIFO for setRoot (#31)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "a3e7872d9404b4210b6e50e2e53f27bf44ecbd53",
+  "vulnerable_commit": "dcec72e56dae9b7118af5d4082ff5342697cf4e0",
+  "subject": "Merge pull request #18 from zerodevapp/fix/TOB-KERNELV4-6"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "dcec72e56dae9b7118af5d4082ff5342697cf4e0",
+  "vulnerable_commit": "36654aa0395187922199119ca398c653a91441a8",
+  "subject": "Merge pull request #15 from zerodevapp/fix/TOB-KERNELV4-09-12"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "ff20f6c6b78ed4d9eaa88681330476306ce813da",
+  "vulnerable_commit": "e850e7aa95f9d82c8a05d888aa6fa966089b6453",
+  "subject": "fix: added back the invalidSigner error"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "7f553742b67bd80b9a903bd6c7b5c0d0a40945ee",
+  "vulnerable_commit": "35f65fe41bf7cebbb5b052f00b3af4c2303a0b33",
+  "subject": "fix: check if executor is installed when executeFromExecutor is called"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "35f65fe41bf7cebbb5b052f00b3af4c2303a0b33",
+  "vulnerable_commit": "23feac4756ae2e225daa98b4a7e4826a92db2913",
+  "subject": "fix: removed install and execute"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "36654aa0395187922199119ca398c653a91441a8",
+  "vulnerable_commit": "ddfae9d869f4b5d51de0468e70740bef7a4c5138",
+  "subject": "Merge pull request #13 from zerodevapp/fix/TOB-KERNELV4-03"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "73a61ed5c58d09cab4ecc5863dcc7f02e9f40aa7",
+  "vulnerable_commit": "23feac4756ae2e225daa98b4a7e4826a92db2913",
+  "subject": "fix: return false on moduleTypeId 0"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "ddfae9d869f4b5d51de0468e70740bef7a4c5138",
+  "vulnerable_commit": "23feac4756ae2e225daa98b4a7e4826a92db2913",
+  "subject": "Merge pull request #17 from zerodevapp/fix/TOB-KERNELV4-14"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "e850e7aa95f9d82c8a05d888aa6fa966089b6453",
+  "vulnerable_commit": "23feac4756ae2e225daa98b4a7e4826a92db2913",
+  "subject": "fix: signer cannot be address(0)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "75e788bee74f5622b0b51e54cc4a58a26693ee66",
+  "vulnerable_commit": "69e12fbdd5da06f3eb6c5e12cca8ac16ec965a40",
+  "subject": "fix"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "4f22e4253fd820a0c33577c867b7ae0106f4c43a",
+  "vulnerable_commit": "041bb87d59dd6d5fb390fe0a1a4aecd5271359d8",
+  "subject": "Merge branch 'master' into fix/TOB-KERNELV4-14"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "23feac4756ae2e225daa98b4a7e4826a92db2913",
+  "vulnerable_commit": "1fedb88d3087cce7c7cf346fa358bae3bd5eeaf2",
+  "subject": "Merge pull request #11 from zerodevapp/fix/TOB-KERNELV4-13"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "563a991821a9023c69338a33e434b79b68571f02",
+  "vulnerable_commit": "14f6aad99e8df84f1db14b2011adbbea8f21e366",
+  "subject": "Merge branch 'master' into fix/TOB-KERNELV4-13"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "1fedb88d3087cce7c7cf346fa358bae3bd5eeaf2",
+  "vulnerable_commit": "9c455aa25f3701c676e96319ca8c54af5ab93096",
+  "subject": "Merge pull request #10 from zerodevapp/fix/TOB-KERNELV4-8"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "9c455aa25f3701c676e96319ca8c54af5ab93096",
+  "vulnerable_commit": "5425179d1a0cf51bc077be5aa8b7d9e1a6f665b3",
+  "subject": "Merge pull request #9 from zerodevapp/fix/TOB-KERNELV4-11"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "5425179d1a0cf51bc077be5aa8b7d9e1a6f665b3",
+  "vulnerable_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "subject": "Merge pull request #6 from zerodevapp/fix/hook_mapping"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "ec30499181627546046e5e12df7ad48df294a8e3",
+  "vulnerable_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "subject": "fix: map transient storage slot for hooks"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8b3e9f228ceab00fc3aa73f02e76eee17c91e12f",
+  "vulnerable_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "subject": "fix: append msg.sender to fallback call"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "960943cd2fb8b01fd65eb1200e15549c9b38ca26",
+  "vulnerable_commit": "5695f190d42074289a4bb6f236cd6b95bd5ac1ed",
+  "subject": "fix: different path for implementation with fallback and"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "5695f190d42074289a4bb6f236cd6b95bd5ac1ed",
+  "vulnerable_commit": "7750c812e8aa96254dbd9e952509a017f389e337",
+  "subject": "fix: setRoot with package reverts if vId == 0"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "7750c812e8aa96254dbd9e952509a017f389e337",
+  "vulnerable_commit": "c1d6ccbf79fda94bc783d213ed7e8089907b8d2b",
+  "subject": "fix: remove validationId check from setRoot"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "c1d6ccbf79fda94bc783d213ed7e8089907b8d2b",
+  "vulnerable_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "subject": "fix: do not allow bytes20(0) on setRoot"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "14f6aad99e8df84f1db14b2011adbbea8f21e366",
+  "vulnerable_commit": "2ab6a1398b9291313009393ad81f732f2d36fbde",
+  "subject": "fix: batchcall return data checks"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "041bb87d59dd6d5fb390fe0a1a4aecd5271359d8",
+  "vulnerable_commit": "3937389bb9a22c2e9ddeaa309007e48ca566b05d",
+  "subject": "fix: removed meaningless codes"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "a8cec2cd6148ce7f8d04bd327794fca1b05c83a2",
+  "vulnerable_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "subject": "fix: initializer in kernel uups"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "b11d1e726ee709425af7b4716376fd2c2acc9854",
+  "vulnerable_commit": "a8e064adeeb3f3d056de5913ee57fca3bb12f7b8",
+  "subject": "fix: renamed MockContractEth to MockContractETH"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "b8e5837d3dbd86923c76f908d67c7a44fdfcaead",
+  "vulnerable_commit": "4b7c38901b0a47faf31c9c2a071f95ca02083209",
+  "subject": "fix: use proper boolean"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "1013f042a2a7ebe4757a4f5bf0e336b806b9a7fa",
+  "vulnerable_commit": "9a81b95eac2630a63333aed16c63becf0658de65",
+  "subject": "fix: use isModuleInstalled properly"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "6956820eed58c53c5fe5be24704f0cf6959db898",
+  "vulnerable_commit": "7ec15c0c39aadea887be8d4f4f67e4d7d74ac836",
+  "subject": "Merge pull request #1 from zerodevapp/feat/replayable_sig"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "41d507d6a4e2fe20dbc69f914c800dd46a14cf97",
+  "vulnerable_commit": "92c73be1b9e2be2b9a8d2ebc0d7500a582195e5a",
+  "subject": "updated replayable sig"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8504a5fae22dbadd470e3e152febfe1d48642d26",
+  "vulnerable_commit": "c63e35b586ad5dac6abb40282ee93abf265042e5",
+  "subject": "erc1271 replayable"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "47c5c91eaa026144f629e504f3a7fe24672c9123",
+  "vulnerable_commit": "4a82d118eddc76513a9f09e64151a59e2ed80c65",
+  "subject": "fix kernel helper same hash"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "4a82d118eddc76513a9f09e64151a59e2ed80c65",
+  "vulnerable_commit": "8ceebf0fcbefd33454a153d91d8182f00c20005f",
+  "subject": "fix: typehash for individual hash"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "4a7d9bce95ea6d5ad2bb49825e5c7a7a90de1c9e",
+  "vulnerable_commit": "42124831d7b95bdbe28f547ca06d520b0dbcb2b5",
+  "subject": "Merge pull request #135 from zerodevapp/audit-reports-v3.2-v3.3"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "53290c001b4f7dbf02697b84409e543bb2751a35",
+  "vulnerable_commit": "9ebc75ce559faab1f717abfaf7ec19220caaffb7",
+  "subject": "fixed and optimized"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "58db8e0df15a436350a100f108dc6e6184c4473b",
+  "vulnerable_commit": "8a66100b51107c785c13244ade3cf42b2e06029b",
+  "subject": "fix - chainagnostic for userOp"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "9cb6faac9d2746a9198f01fa73fe7e75970463bb",
+  "vulnerable_commit": "7e4205bb54e282b53ed7302dd42d35c73c08ce74",
+  "subject": "fix: added length check for hookData"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "2ea3f59ccd6df7f4c0b891d2e669ae43f97d59c9",
+  "vulnerable_commit": "8c04088c67f40a37d0c924c3c1257125f10e1c77",
+  "subject": "feat: magic value for replayable signature, todo - replayable userOp"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "737db3123165d6009c9261dc98e149a3fdd82f97",
+  "vulnerable_commit": "03f7f5cf5871cda0070e4223f196f5b577f6cde2",
+  "subject": "Upload v3.1 incremental audit"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "0e1c950e59938534c831e26d30b26b678dc3cc04",
+  "vulnerable_commit": "d191610915395232ecebe80d67f82482edd87f4e",
+  "subject": "fix: revert before reaching postCheck (#119)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "6681a2b3b896e90dfa106ecc6614c532efced2f9",
+  "vulnerable_commit": "e18c700262224cc6853e58ae53f0609d68eed773",
+  "subject": "Fix/posthook 0xff (#113)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8f7fd9946b9d351bb5be0428bf34c87bad7ed6c9",
+  "vulnerable_commit": "55ad69dee21031c04dc1b3dabd5b148510b19634",
+  "subject": "Fix/return data for delegate call (#111)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "00dd9e46413b37f6a7da58f85e8d950c5762243c",
+  "vulnerable_commit": "14b48f8b0e0c0b46ec71c5ad25ee12607e861b7f",
+  "subject": "fix: resolve signature replication issue in weighted ecdsa validator (#101)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "14b48f8b0e0c0b46ec71c5ad25ee12607e861b7f",
+  "vulnerable_commit": "ce2bc5012775199b594fec40c1eaf9d47cfdf42d",
+  "subject": "Fix/ci (#102)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "bdd80f5b0849cff76e3b51ee5170415a03795372",
+  "vulnerable_commit": "a1aff22502582caef47ac2ce9bc334659e7b8f3c",
+  "subject": "Fix/modules (#100)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "da0cf1969b2ab9a58f6adf81ea568e353fc91c25",
+  "vulnerable_commit": "7a631bee5a22ebe1cad0d63ac35cc2552baac9c5",
+  "subject": "Add v3 plugins audit"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "7a631bee5a22ebe1cad0d63ac35cc2552baac9c5",
+  "vulnerable_commit": "b024053c33f092c077db456a2c3720c7bc4b7863",
+  "subject": "Upload chainlight audit report for Kernel v3"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8f70c5800ee6faf8ff7b2983e664312daef24587",
+  "vulnerable_commit": "31180268020830c4ef794f68b3bb60dac9ecfa05",
+  "subject": "fix: weigthed ecdsa validator (#90)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "440f4aabf52e10c30a2840fd85da8fce2e9715b0",
+  "vulnerable_commit": "73ecc079f0b3906b28d13a78ce41cc2d85757d87",
+  "subject": "Add webauthn audit"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "e7472a8cf2a7f4db41300532037ebc9be3dbac76",
+  "vulnerable_commit": "633e4ea6b78ee27c4154082f2147f3a3cb2e9461",
+  "subject": "Fix/execute batch (#85)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "78b2a0e965e351c29dd7af9e75280e2f7818183f",
+  "vulnerable_commit": "3ff56779032197d713c9b2854db885c148d8a2e2",
+  "subject": "Fix dead link"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "106ba81eef821c9648b27392ecf6515905217bbf",
+  "vulnerable_commit": "a84c61a02cd899b738f530ee001edd29a9161607",
+  "subject": "Update audit report"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "a84c61a02cd899b738f530ee001edd29a9161607",
+  "vulnerable_commit": "7302704b748bb7c9791a13a335e04832c51b6569",
+  "subject": "Upload recovery v2 audit"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "7302704b748bb7c9791a13a335e04832c51b6569",
+  "vulnerable_commit": "58f065bd5f6d0bb91992e8912e35d85202371272",
+  "subject": "audit fixes (#80)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "58f065bd5f6d0bb91992e8912e35d85202371272",
+  "vulnerable_commit": "eaaac83acd3e7695c742758a54828874ec0dcdee",
+  "subject": "fixed Console.sol (#79)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "3fde3b81b56bcc46d3f213504644602d4a623295",
+  "vulnerable_commit": "35a042e113903182cf9d85b2a1e7e185d3dacea8",
+  "subject": "fix: removed duplicate function"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "02bdc6fa5e1b3ee8eabf2b9bb315dade62eae640",
+  "vulnerable_commit": "bf5614dc228bfe91508cc82e0d4612cabc97e553",
+  "subject": "Fix/conflict master (#57)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "0de3fea7e1061821585817bb27fd1f28a8dcf21a",
+  "vulnerable_commit": "bdac4adf0d078ddc81911abc11c1b2c140ec6b3b",
+  "subject": "Fix/audit recovery (#53)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "160957fc7d8b778c8debc68d5f33f6d9505eb2e6",
+  "vulnerable_commit": "90fa72ed4386b3a4acb86c021743c5d56fc4f603",
+  "subject": "Update recovery audit report"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "fe8b969f6e111c8c05ddf8d74705c40f5df411d6",
+  "vulnerable_commit": "fb8d059b7b1ccbcdcb996d8317c4edbba96c8f05",
+  "subject": "fix: warning removed, forge fmt (#46)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "79e53b452f90adf6f680e3c2a9bbac73cac2f543",
+  "vulnerable_commit": "324e120db033a904b92d03983428d51aeaed8e9f",
+  "subject": "session key validator fixed for batch scenario"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "50bd922c5cc868c45433f529288487b9510dbe4f",
+  "vulnerable_commit": "eafc8f7694b641c28d64c0631b062d0df167ee22",
+  "subject": "fix: use absolute imports to fix forge coverage (#38)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "c6f6f844c209c347cc0640b7fd415a6ac1bc40b5",
+  "vulnerable_commit": "48919d6090e51ebfe32852510b9ce0d74b525f8b",
+  "subject": "fix: modified kill switch action to disable kill switch when unblocking (#35)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "d5dd4781f8712b857ea586df44b1b77e49786447",
+  "vulnerable_commit": "5f8e8f46438e5920eb37d3c7c1e8717f07a213ce",
+  "subject": "Add audit report"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8f0f478f957d905be934ed725b5d0c7b16140ad0",
+  "vulnerable_commit": "5654ca185cb9c050d3eec308cfe2005ac913dab3",
+  "subject": "Update audit report to include session keys"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "ccc01a6705cdcfe1ed78834a6ff7b0cf36404d18",
+  "vulnerable_commit": "daae3e246f628645a0c52db48710f025ca723189",
+  "subject": "fix: return value on temp kernel (#13)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "130d258f1b8996718894c5a40222af06262c96e1",
+  "vulnerable_commit": "fccd065e1af6049d948e9dadad4b4fd0c56ee190",
+  "subject": "Fix/stake factory (#7)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "8e426bc84231e3f9898d48d05874732a44e5a4f5",
+  "vulnerable_commit": "4a30d7da5f72194e70f0aa71a9e54427a446aed8",
+  "subject": "fixed eip6492 (#5)"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "a20e620e810457c441308b82cf8b5f72d1fe2754",
+  "vulnerable_commit": "b43e589c78ad7ff95c6b832f6df40f3ab5d80157",
+  "subject": "Add the audit report"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "6bca2931bd00fd2707ae2f7024cee504cf983889",
+  "vulnerable_commit": "c98768a804e7e4e440700a8fa6f137cfc2dc9a2d",
+  "subject": "fixed kernel nonce to be stored on 0.6.0"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "5163c8037186a11fd03b379c644fe8781534f560",
+  "vulnerable_commit": "05f3dc0caf221d3f10e93965b8d9966c882a4fd8",
+  "subject": "fixes for session key"
+ },
+ {
+  "project": "ZeroDev Kernel",
+  "repo": "kernel-v3",
+  "fixed_commit": "672f52ff5abe1e3a3e6b9496a57c42d9692e1bf7",
+  "vulnerable_commit": "cac16c92c7e28692bbf2d83a292e3d094d59868c",
+  "subject": "code cleanup and audit fixes"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4e7cfafbe97fff201992422f6238314b5c497f3a",
+  "vulnerable_commit": "efab648bd91f79685571af7fa88171e3c142f2f6",
+  "subject": "fix: update PR report to use new markdown flag (#342)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4bb6f86ab1796277756ef15e4766690030ebdb07",
+  "vulnerable_commit": "d930ae73b59b556b0da6bf48bec1f16c55741ffb",
+  "subject": "chore: add audit reports (#322)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "baa8650a5884f4e59fdbb4c51e05f44c257794be",
+  "vulnerable_commit": "0258dfa957adbe33c5ef7882b9e807dcc82834b2",
+  "subject": "chore: final review fixes (#317)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "9c1ccda71efb20d4bc62989eb0d93071c28e5d9e",
+  "vulnerable_commit": "d83d463904fe35f6d369a44529e132d8e8640796",
+  "subject": "fix: [Quantstamp-ALC12] update state to max if setting timeRange until to 0 in module if necessary (#310)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "d83d463904fe35f6d369a44529e132d8e8640796",
+  "vulnerable_commit": "3ee82bfab0a89082adcd9c307f92c76eefce2789",
+  "subject": "fix: [ALC-2] check paymaster address in hook as well (#309)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "3ba95477445835dba38306640218b04f124ce4b9",
+  "vulnerable_commit": "95c8b99ea8ebafed742a2b478818a6bf91762b71",
+  "subject": "fix: [S7] don't return exec hooks in getExecutionData for native functions that don't execute msg.sig-based hooks (#300)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "95c8b99ea8ebafed742a2b478818a6bf91762b71",
+  "vulnerable_commit": "74bd94814a81d88e289f431d5aee1a93df3f078c",
+  "subject": "fix: [ALCHEMY-010] event emissions (006, 007, 008) (#307)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "74bd94814a81d88e289f431d5aee1a93df3f078c",
+  "vulnerable_commit": "bf9e53acb20d58efdd483e8ebf41ded8c96be43b",
+  "subject": "fix: [CL ALCHEMY-004] enforce unique deferred action nonce per UO validation (#299)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "bf9e53acb20d58efdd483e8ebf41ded8c96be43b",
+  "vulnerable_commit": "e7ea249492fd9cccd88e1f8843fcb92495e47983",
+  "subject": "fix: [CL ALCHEMY-003] validation function uniqueness in nonce (#293)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "e7ea249492fd9cccd88e1f8843fcb92495e47983",
+  "vulnerable_commit": "7a14e6c86d1ee42ed91ba84589821ae89e5c72f6",
+  "subject": "fix: [QS-S3] Minor gas optimizations and consistency (#305)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "559a8593845e315d28cea7b6d448cdb66871a82c",
+  "vulnerable_commit": "5adf1996fea629b2fb32c9ad998d77f387aa03a2",
+  "subject": "fix: [S6][ALCHEMY-010] uninstall revert on inconsistent config (#303)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "5adf1996fea629b2fb32c9ad998d77f387aa03a2",
+  "vulnerable_commit": "5f936d3e039b5be13f62b45ec22e11b2f1696951",
+  "subject": "fix: [ALCHEMY-010] easy fixes (002, 015, 016) (#301)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "0bdb481ec41b4ca43fe0a48bb4a9e0ddfb951a95",
+  "vulnerable_commit": "ed5c3e89695e4bb4b2b1ff358e072479808a54cd",
+  "subject": "fix: [Quantstamp - ALC12 & S1] fix validUntil 0 value handing in timeRangeModule (#298)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ed5c3e89695e4bb4b2b1ff358e072479808a54cd",
+  "vulnerable_commit": "b796c55b840cbd1280b7e899a3db1ec833258c30",
+  "subject": "fix: [S4] disable renounce ownership (#297)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "b796c55b840cbd1280b7e899a3db1ec833258c30",
+  "vulnerable_commit": "3a72a029f71a72e81c24108a2194a283cb0552f2",
+  "subject": "fix: [S5] use Ownable2Step in AccountFactory (#296)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "3a72a029f71a72e81c24108a2194a283cb0552f2",
+  "vulnerable_commit": "0717ce1ca1db0b1848c2dadd52d47105b74f7784",
+  "subject": "fix: [ALCHEMY-010] extraneous event fixes (#295)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "0717ce1ca1db0b1848c2dadd52d47105b74f7784",
+  "vulnerable_commit": "4027ce4ce1da07dd9416f53535e0cfe72fb1c887",
+  "subject": "fix: [ALCHEMY-010] code maturity fixes (#294)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4027ce4ce1da07dd9416f53535e0cfe72fb1c887",
+  "vulnerable_commit": "5384fa9567a924082287fbcd4686d6fe8ad9efb8",
+  "subject": "fix: [QUANTSTAMP-ALC-22] use bytes31 instead of bytes30 for setValues (#292)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "5384fa9567a924082287fbcd4686d6fe8ad9efb8",
+  "vulnerable_commit": "06cd4996d20fbb6f02bd11402cbe89f5285544b5",
+  "subject": "fix: [Quantstamp-ALC-14] fix execution data view for native functions (#290)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "06cd4996d20fbb6f02bd11402cbe89f5285544b5",
+  "vulnerable_commit": "48a77f0bfec4f999bd21299c3a338bc6b704c8f8",
+  "subject": "fix: [QUANTSTAMP-ALC-20] Add NativeTokenLimitModule missing supported interface (#291)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "48a77f0bfec4f999bd21299c3a338bc6b704c8f8",
+  "vulnerable_commit": "9642850b224817acbe16c6b6664fe7a0658491f2",
+  "subject": "fix: [QS-01] revert on presence of validation hooks in deferred validation, and run validation-associated execution hooks (#287)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4e7e07308e9719f877690a269bf90624cde486ec",
+  "vulnerable_commit": "357cb8c1df4795503eb2db8ba72f2898c4d20407",
+  "subject": "fix: [QS-12] prevent setting bad time ranges (#286)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "357cb8c1df4795503eb2db8ba72f2898c4d20407",
+  "vulnerable_commit": "daa6b2f73c71b9204a6397557ade9e94be119fac",
+  "subject": "fix: [CL-007] [QS-13] add invalidateDeferredValidationInstallNonce to native selectors check (#282)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "daa6b2f73c71b9204a6397557ade9e94be119fac",
+  "vulnerable_commit": "521e9786159b7d3893fbcf99c4ed0f175565d8ba",
+  "subject": "fix: [CL-008] remove duplicate wrapping (#281)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "f1d7fc514191bc2085a923c234b8007b6088ab69",
+  "vulnerable_commit": "585c348cc6bd320bb87a2a23f9d9b57d0b560696",
+  "subject": "fix: [CL ALCHEMY-002] use correct validation function for running hooks in executeUserOp (#289)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "585c348cc6bd320bb87a2a23f9d9b57d0b560696",
+  "vulnerable_commit": "0733d4004de606a5cb99e8228cd92ed28882c7f4",
+  "subject": "fix: [CL ALCHEMY-001] validation applicability check in deferred action (#278)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "0733d4004de606a5cb99e8228cd92ed28882c7f4",
+  "vulnerable_commit": "deb1a2dd764e2cfa398f430e01935b1cd3a6b6c0",
+  "subject": "fix: [CL-009] address allowlist can be set independently of spend limits (#280)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "c23dec6922d8f9f6e9e4d126b3dea5cd634e488f",
+  "vulnerable_commit": "d4d9a23b15d856840a32c718c722ff6be0b12bf4",
+  "subject": "fix: [QS-ALC-3] add preSignatureValidationHook to isIModuleFunction in KnownSelectorsLib (#284)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "d4d9a23b15d856840a32c718c722ff6be0b12bf4",
+  "vulnerable_commit": "37cd0f18422ece242612660c0f41eb9c4e4552cc",
+  "subject": "fix: [QS-ALC-4] mask deadline 48 bits (#285)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "37cd0f18422ece242612660c0f41eb9c4e4552cc",
+  "vulnerable_commit": "cd5433a9b3b39a1a99fe4d9a0e3adfb781dc223a",
+  "subject": "fix: [QS-ALC-2] add non zero address check for paymaster in modules (#279)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "dbfd294d2dd5a6beffb4cfc505888076002f8b9e",
+  "vulnerable_commit": "88cd733824fb83cff63560c5d7147024dae7093b",
+  "subject": "fix: accountId and moduleId cleanup (#263)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "eea68dc0ad7336b537048342d3a3da2e6d14ae5f",
+  "vulnerable_commit": "e8a42afbd1a1df2bbf9a3c118b0110b4e869fbb7",
+  "subject": "fix: ModularAccountBase cleanup, coverage, custom error types (#257)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "c3986feb73f055381c7f1f78f3cc587ee7ff4b10",
+  "vulnerable_commit": "6aca727da223d222a4ff7b50918083a67fed74a4",
+  "subject": "fix: correctly report hooks for account native functions (#255)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "30cd7f5962171d1ddd1b7dd06c01b9da7c3c733b",
+  "vulnerable_commit": "37f1fc44a2224a505e4be460c61883caa1108a2f",
+  "subject": "refactor: fix casing for WebAuthnValidationModule (#250)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "37f1fc44a2224a505e4be460c61883caa1108a2f",
+  "vulnerable_commit": "927d9eaec5d1a282985428a70defcecf721b3020",
+  "subject": "fix: update to replaced v0.8.0-rc.5 ref impl (#249)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ea9c19659ee006c851738707eec90639bc3889b7",
+  "vulnerable_commit": "7c8d01361f8f7ee7d4ef917cd78dbc39a7f70b20",
+  "subject": "fix: rename ValidationData and ExecutionData (#247)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "6d9926d93dd9bda8b01273dd6b1d96dcf9f0f0de",
+  "vulnerable_commit": "028240df2862cd5650e44c79e44b517b115a128b",
+  "subject": "fix: correctly check hooks length in installValidation (#243)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "6313e6ccb1ec98acb09452230374f11b69cb64ad",
+  "vulnerable_commit": "cbf6539b8ab2ccc2082071d1df20db6d1197c8b3",
+  "subject": "fix: update pnpm coverage script command (#242)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "cbf6539b8ab2ccc2082071d1df20db6d1197c8b3",
+  "vulnerable_commit": "b74a497dfcd147b134c4c5b8218730fc22936652",
+  "subject": "fix: module signature length checks (#236)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "b74a497dfcd147b134c4c5b8218730fc22936652",
+  "vulnerable_commit": "d713724420d86e8ed3618de4f26eaa2a85008d43",
+  "subject": "fix: deferred validation install encoding (#234)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "52da5f1d0cdf075e995357a879447bc060afa100",
+  "vulnerable_commit": "dd74312599b71f533f48e8883b87c8542a926eb0",
+  "subject": "fix: skip fuzz on coverage (#238)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "01d5b9f27386f925854a3f55f9ccb8be2b0510ce",
+  "vulnerable_commit": "8b79d51a45ee37871570fc1dbe7e5349924d44b4",
+  "subject": "fix: detect compiler warnings in CI (#235)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "85723995c5bd9b9364a98a8b434b53b3c1603d79",
+  "vulnerable_commit": "5d2f73931bb214b9247f74391c2b171122e6897d",
+  "subject": "fix: mapping fix for native token limit module (#232)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "5d2f73931bb214b9247f74391c2b171122e6897d",
+  "vulnerable_commit": "15bce21aa3cae2a2980aa5e2c5fe186c50fa8983",
+  "subject": "fix: fix AllowlistModule with selector wildcard case and update naming (#212)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "bdb32975afd2287c9bb8732ce3542401cdf62f1b",
+  "vulnerable_commit": "7e8b7038a0c8b736027cfc23300de3de26ebd8d1",
+  "subject": "feat: bump reference-implementation version and fix errors (#210)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "6bf0d4ac70d037843b7e805eb7fa03328e458a97",
+  "vulnerable_commit": "39a62f6e424606e3917b296d40e90090c39411f6",
+  "subject": "fix: Fix ERC20TokenLimitModule and add session key gas benchmarks (#194)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "36aa240ed7459b35eadb4001c0fa9f53bd0da4ae",
+  "vulnerable_commit": "b1c732b7f37203af55c4158efa2d2d2515475aaa",
+  "subject": "fix: fix compiler warning (#201)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "80187d7c9c391ddb8c3ece39a55f1f732d4e7dcc",
+  "vulnerable_commit": "5b4c7866335c1aa2fa49e77ef65407a8cdc8d42a",
+  "subject": "fix: pin evm version (#193)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "46c3c9c5ba705274219c0289de0f7b3e4dff5491",
+  "vulnerable_commit": "4b6f9973ce6d6c3ea25ba8f94896dd5735853392",
+  "subject": "fix: how 6900 dependencies are mapped and imported (#182)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "367de324166743c9eb2d73c4730115370a1c4069",
+  "vulnerable_commit": "9f98255a09d3cddfb74653ae83b236a643a0bd57",
+  "subject": "update audit report (#146)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "8ae319e7fa4c5d43f0480acd8e3ff0070ac5059a",
+  "vulnerable_commit": "74fe1bfa056bbd41c933990fca0598c8cc3e90e8",
+  "subject": "fix: improve session key gas estimation (#140)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "862165133c2908a390dab65874876a3bee598798",
+  "vulnerable_commit": "e37c8e4cc41288f16bfe7dcc1f329dfad2c66c67",
+  "subject": "fix: validation function ids in session key plugin (#138)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "645de7b43bf6b30284b5eaf3b378a526c3e13fa7",
+  "vulnerable_commit": "9c9c6c35bc68722e4503435d18e8e61b1f9f234f",
+  "subject": "feat: add audit reports (#131)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "f1c6a1635e36863579718f0142d400c3f380ee30",
+  "vulnerable_commit": "4199f1069956618f516a368b907d41811ce4f1f1",
+  "subject": "fix: [spearbit-32] Remove extra iteration for length check in AssociatedLinkedListSet (#115)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "849f1ac993afaa4b218b247be34da6cdef92febf",
+  "vulnerable_commit": "a9da8fc847e8efdbf38d0263d40b3da8ff7446e2",
+  "subject": "fix: remove PluginIgnoredUninstallCallbackFailure event (#111)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "65547fca10f90f249127d20ef912a3f685c2367f",
+  "vulnerable_commit": "66377e3b824192c1fd7a4fe911be923583abc5d5",
+  "subject": "fix: [spearbit-88] move SIG_VALIDATION_X to a global var (#73)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "66377e3b824192c1fd7a4fe911be923583abc5d5",
+  "vulnerable_commit": "f258b31a1364be8779a382f48ab120a19e23fa86",
+  "subject": "fix: [spearbit-24] refactor _resolveManifestFunction (#97)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "f258b31a1364be8779a382f48ab120a19e23fa86",
+  "vulnerable_commit": "851c6cff52f1ddb1691bff904371d31a08d195e8",
+  "subject": "fix: [quantstamp-16] Disallow using dependencies for hooks (#77)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ec3c91d91313e5fd8deb27c2716e7dfabd8bd466",
+  "vulnerable_commit": "897387ba44e2bc383c4db73cbb87a6f578d8a174",
+  "subject": "fix: [spearbit-40] Evaluate keccak expressions at compile time when possible (#98)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "0d607ed185fb6f4c7eb733411bce42ab6f7956ac",
+  "vulnerable_commit": "e90b4251db8b30f802c494d16ed340ae240d4d0a",
+  "subject": "fix: [spearbit-77] Refactor session key loading util functions (#93)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "9a7bb2abf031921daea2c4e054699a511b07ada1",
+  "vulnerable_commit": "13755d4e5f636cc526c34ef916780083afb0fa95",
+  "subject": "fix: [spearbit-68] rename vars in account to be consistent (#91)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "13755d4e5f636cc526c34ef916780083afb0fa95",
+  "vulnerable_commit": "a37331daa0f8d63e24de76ed3b9a1703cb128f60",
+  "subject": "fix: [spearbit-48] Collapse if/else in SessionKeyPermissionsLoupe (#90)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "fead83dbb8b610879c92d4806c78cd396194849f",
+  "vulnerable_commit": "1d29c8fd68ae30e2284e53b7b0cc1d2f01fb424b",
+  "subject": "fix: [spearbit-82] Session key init perms (#80)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "1d29c8fd68ae30e2284e53b7b0cc1d2f01fb424b",
+  "vulnerable_commit": "f874acdef44d5a88870fe0b4ee15400df56b3500",
+  "subject": "fix: [spearbit-16] Use _assertNotNullFunction in `_addHooks` (#83)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "11cb21e221df206b33a2a4bc0718b32c3ad3492c",
+  "vulnerable_commit": "cff1b59567714f6111ac562a4e46525ce797fd55",
+  "subject": "fix: [spearbit-35] flip condition to remove a NOT (#63)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "cff1b59567714f6111ac562a4e46525ce797fd55",
+  "vulnerable_commit": "ead7836286ea04bcadb63096f44f0c56e50542cd",
+  "subject": "fix: [spearbit-97] cap owners on creation to 100 (#82)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ead7836286ea04bcadb63096f44f0c56e50542cd",
+  "vulnerable_commit": "47fb48b50075878c51c4f5b9f504449825f0da77",
+  "subject": "fix: [spearbit-26] Upgrade to solc 0.8.22 and remove explicit unchecked blocks for loop increments (#88)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "27af95a1c8833b827dd249e987bf53a47998aa67",
+  "vulnerable_commit": "61baa5e6297dcd360a8384258b47201386de9375",
+  "subject": "fix: [quanstamp-req] Contract data key (#81)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "61baa5e6297dcd360a8384258b47201386de9375",
+  "vulnerable_commit": "bf932c9f203e2b3f3ab6cf699fb3f88fe02487d5",
+  "subject": "fix: [spearbit-85] Add documentation for no ERC-20 spend limit checks during user op validation (#79)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "bf932c9f203e2b3f3ab6cf699fb3f88fe02487d5",
+  "vulnerable_commit": "ba1ce7c761c71b608576bf5c83d48bb25991cb17",
+  "subject": "fix: [spearbit-100] Limit what selectors can be used by session keys on ERC-20 tokens with a spending limit (#66)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ba1ce7c761c71b608576bf5c83d48bb25991cb17",
+  "vulnerable_commit": "e707f52bf642aa1684898700f8678de5f1713c4c",
+  "subject": "fix: [spearbit-28] Simplify storage access syntax of executeFromPluginExternal (#87)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "e707f52bf642aa1684898700f8678de5f1713c4c",
+  "vulnerable_commit": "2b6d7f66fd6d84ecf2c8893bc27eefb520ea60e1",
+  "subject": "fix: [spearbit-37] Add event emission to MultiOwnerPlugin install/uninstall (#85)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "2b6d7f66fd6d84ecf2c8893bc27eefb520ea60e1",
+  "vulnerable_commit": "617677a0703da3107e5980c89162eb510254ae16",
+  "subject": "fix: [spearbit-39] Declare memory-safe assembly block in AccountStorage (#84)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "617677a0703da3107e5980c89162eb510254ae16",
+  "vulnerable_commit": "e7bca9fa1169f9f7015468978e2c6ea734f7e1db",
+  "subject": "fix: [spearbit-79,102][quantstamp-13] Merge session key plugin with permissions plugin (#62)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "e7bca9fa1169f9f7015468978e2c6ea734f7e1db",
+  "vulnerable_commit": "c53f36a8d94b315d7f05f0c41eed245f9172682a",
+  "subject": "fix: [spearbit-90] add warnings for _coalescePreValidation helper function (#78)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "28c7bf1c022d5a71427c58e65e5feefc3640b713",
+  "vulnerable_commit": "97fe8a51eafdd36062cad7d99fef8cb8bd982624",
+  "subject": "fix: [spearbit-98][quantstamp-8] State is not cached properly before validation/execution steps, Non-Idempotent Pre-Execution Hook (#58)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "97fe8a51eafdd36062cad7d99fef8cb8bd982624",
+  "vulnerable_commit": "456d322ea94a096f031974a9d3f05bfb1d877ecb",
+  "subject": "fix: [spearbit-61] standardize index variable init (#71)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "456d322ea94a096f031974a9d3f05bfb1d877ecb",
+  "vulnerable_commit": "61ff1d3f7455d7bfd2b022d9640518d0938dcee3",
+  "subject": "fix: remove unnecessary view functions for MultiOwnerPlugin (#68)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "cac319deaa23bf0bc3303435f98f27656135f521",
+  "vulnerable_commit": "d7ab6aefb1ee7cc33f0f545316b678a6351ca620",
+  "subject": "fix: [spearbit-47] add evm version=paris in config (#67)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "d7ab6aefb1ee7cc33f0f545316b678a6351ca620",
+  "vulnerable_commit": "ac9c87fd9dbe0803a6812fda757297809bda3bec",
+  "subject": "fix: [spearbit-96] make clearFlag consistent in clear() for associatedLinkedList (#69)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ac9c87fd9dbe0803a6812fda757297809bda3bec",
+  "vulnerable_commit": "b9df2828ec124969e20d8a7728579d7d8795b19e",
+  "subject": "fix: [spearbit-11] Clear bits more efficiently (#55)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "fe87e379d0d02907d2f3b4ddc403b37cc8a4e7a5",
+  "vulnerable_commit": "152910a4ae32ab38b6747dab4291a23f92d9a91a",
+  "subject": "fix: [spearbit-30] [quantstamp-26] fix AssociatedLinkedListSetLib _ASSOCIATED_STORAGE_PREFIX bytes4 (#60)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "152910a4ae32ab38b6747dab4291a23f92d9a91a",
+  "vulnerable_commit": "045134854438033963b71301a7a3fea7aa76ec34",
+  "subject": "fix: [spearbit-14] remove unused error in PluginManagerInternals (#61)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "045134854438033963b71301a7a3fea7aa76ec34",
+  "vulnerable_commit": "540b0e3884d1f3a315c4f9046c3af25b5d21fd76",
+  "subject": "fix: [spearbit-44] optimize CountableLinkedListSetLib (#56)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "540b0e3884d1f3a315c4f9046c3af25b5d21fd76",
+  "vulnerable_commit": "436113e0c613f6aca705cd3aefef8c97b678baa5",
+  "subject": "fix: [quantstamp-15] only support executeWithSessionKey method in session key permission hooks (#48)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "436113e0c613f6aca705cd3aefef8c97b678baa5",
+  "vulnerable_commit": "4629e8ddddf7c781ddda81e92108ec12f0de2aff",
+  "subject": "fix: [spearbit-107] [quantstamp-22] use memory safe  revert instead in AccountExecutor (#57)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4629e8ddddf7c781ddda81e92108ec12f0de2aff",
+  "vulnerable_commit": "3c1b5b6002be43e42c9c4feba182a83aaa2d139a",
+  "subject": "fix: [spearbit-42] reorder add and remove owner s logic in multi owner plugin to save gas (#50)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "3c1b5b6002be43e42c9c4feba182a83aaa2d139a",
+  "vulnerable_commit": "a4f1fe4a941b5519e8c92e1ab8654bbdfb5cb46f",
+  "subject": "fix: [spearbit-83] [quantstamp-12] revert  in session key permissions preExecHook when function Id not matched (#47)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "e39b021634f3e2ffcc1f891ba0c19fa21a7cb981",
+  "vulnerable_commit": "1675a376400375755438b7f3ec567034e5ec990d",
+  "subject": "fix: [spearbit-31] Remove unnecessary assignment (#54)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "1675a376400375755438b7f3ec567034e5ec990d",
+  "vulnerable_commit": "18d8ace3d670839b80fc542c451d8992af9d3222",
+  "subject": "fix: [spearbit-27] Remove redundant selector length check (#53)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "18d8ace3d670839b80fc542c451d8992af9d3222",
+  "vulnerable_commit": "1944ca9dbf31bf10819b8097526622a23997ac9d",
+  "subject": "fix: [spearbit-43] simplify `tryRemoveKnown()` (#52)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "1944ca9dbf31bf10819b8097526622a23997ac9d",
+  "vulnerable_commit": "9ea511278c0d85ee86c957b09499ca34d87a35b9",
+  "subject": "fix: [spearbit-29] remove redundant SSTOREs (#51)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "9ea511278c0d85ee86c957b09499ca34d87a35b9",
+  "vulnerable_commit": "98094b5eb836d8f386d0837b08ccab93ecd65f20",
+  "subject": "fix: [spearbit-107] [quantstamp-22] revert UO validation when error is not sig mismatch in both core account and session key plugin (#46)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "98094b5eb836d8f386d0837b08ccab93ecd65f20",
+  "vulnerable_commit": "a68a807d29beb94ca9177ab2106504a3bfc21210",
+  "subject": "fix: [quantstamp-21] prevent adding IPlugin interface to account (#45)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "a68a807d29beb94ca9177ab2106504a3bfc21210",
+  "vulnerable_commit": "2b9c5d9c48827ac63e25175bb2b3920c0ba403b5",
+  "subject": "fix: [spearbit-46] remove extra argument from _checkCallPermissions() (#43)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "2b9c5d9c48827ac63e25175bb2b3920c0ba403b5",
+  "vulnerable_commit": "723ef749a46ac38b1b76edf27ac4c1312b97e992",
+  "subject": "fix: [spearbit-62] cache owners_.length (#42)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "723ef749a46ac38b1b76edf27ac4c1312b97e992",
+  "vulnerable_commit": "27fe9de783242c1b14de2f792d501858dfdb91c6",
+  "subject": "fix: [spearbit-66] remove redundant 0 check (#41)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "27fe9de783242c1b14de2f792d501858dfdb91c6",
+  "vulnerable_commit": "c67dcb46f1582f971db5c7ff29c3a7eb6150e8f8",
+  "subject": "fix: [spearbit-72] cache dependencies.length earlier (#40)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "c67dcb46f1582f971db5c7ff29c3a7eb6150e8f8",
+  "vulnerable_commit": "a46d9cb2eab94ef41eedb0daebdf9ee7cec46f29",
+  "subject": "fix: [spearbit-86-41] use cached variables accessControlType, callLength (#39)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "596ad999786912afb5c6a70ce4a0d94b16cd36d4",
+  "vulnerable_commit": "2a22fbc187958f99785297a8475aed4f69f0d744",
+  "subject": "fix: [spearbit-25] Function initialize() can use calldata (#18)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "2a22fbc187958f99785297a8475aed4f69f0d744",
+  "vulnerable_commit": "662445a666e1356bab8fda558669c516be7a1cd1",
+  "subject": "fix: [quantstamp-6] add runtime deny pre hook for session key plugin (#34)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "662445a666e1356bab8fda558669c516be7a1cd1",
+  "vulnerable_commit": "dec1d76bf1916c32977679ea4161fe28c5fc87ef",
+  "subject": "fix: [spearbit-54] use salt in eip-712 domain separator (#38)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "dec1d76bf1916c32977679ea4161fe28c5fc87ef",
+  "vulnerable_commit": "4016fe86d83e47697108661e724ca09b56d8abd4",
+  "subject": "fix: [spearbit-51][quantstamp-14] clean up upper bits of address in PluginStorageLib (#35)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4016fe86d83e47697108661e724ca09b56d8abd4",
+  "vulnerable_commit": "3e8944fcd48df75085088a24f692530f6735eab4",
+  "subject": "fix: [spearbit-95][quantstamp-9] disallow self-dependencies (#33)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "3e8944fcd48df75085088a24f692530f6735eab4",
+  "vulnerable_commit": "96f5feab588c79313f59987f1f4f035c1d4d3a0f",
+  "subject": "fix: [spearbit-99] Correctly set post-only hook flag (#20)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "43d71c690bf6951fa393ff03c008a64646144dd9",
+  "vulnerable_commit": "60ca631af4eaa1395c642036ea03fadf313625e7",
+  "subject": "fix: [spearbit-89] use newTotalUsage (#31)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "60ca631af4eaa1395c642036ea03fadf313625e7",
+  "vulnerable_commit": "1da79ebf6df5b680283dd1709b7842b68e26248e",
+  "subject": "fix: [spearbit-92] make gas limit validation reverts less expensive (#30)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "1da79ebf6df5b680283dd1709b7842b68e26248e",
+  "vulnerable_commit": "807823b260e5617f81c6784aee639a2fcce549b9",
+  "subject": "fix: [quantstamp-1] sessionKey ERC20 spending limit to count approve into limitUsed and ignore existing approve amount (#28)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "807823b260e5617f81c6784aee639a2fcce549b9",
+  "vulnerable_commit": "fd097ef7a179e296c3301c61304220ce2705d74e",
+  "subject": "fix: [quantstamp-3] add target is not self check in executeFromPluginExternal (#29)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "fd097ef7a179e296c3301c61304220ce2705d74e",
+  "vulnerable_commit": "4d4f76a24242697ff4b4ebfa0f58347da7032224",
+  "subject": "fix: [spearbit-55] switch from .transfer to .call (#24)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "4d4f76a24242697ff4b4ebfa0f58347da7032224",
+  "vulnerable_commit": "0619de599d98a805feb746346777d5ef1b0095fd",
+  "subject": "fix: [spearbit-45] 2 step ownable factories (#23)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "0619de599d98a805feb746346777d5ef1b0095fd",
+  "vulnerable_commit": "10330fe1f4721566eb758590a54ab7a0240d4618",
+  "subject": "fix: [spearbit-97] Prevent createAccount() user error (#26)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "ef789cdb3fae133390d0464b36861fbae6cdd8b8",
+  "vulnerable_commit": "9d2fc290af39f441d2bc836b8fef2f45053752a0",
+  "subject": "fix: [spearbit-94] runtime validation bypass special case should only allow installPlugin and upgradeToAndCall (#22)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "9d2fc290af39f441d2bc836b8fef2f45053752a0",
+  "vulnerable_commit": "bfb9b652ffd94d53b7dc5bfc406ed615e11aa284",
+  "subject": "fix: Reorder CI elements to run `forge fmt` on the correct code (#21)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "bfb9b652ffd94d53b7dc5bfc406ed615e11aa284",
+  "vulnerable_commit": "f70c9e589d56f42c06b322ab7ba7b33f7423af85",
+  "subject": "fix: [spearbit-34] Session key rotation registration check (#19)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "f70c9e589d56f42c06b322ab7ba7b33f7423af85",
+  "vulnerable_commit": "84f4b3dc8c3257bcccffa5788330a14ee8473b79",
+  "subject": "fix: [spearbit-15] IPlugin function prevention in installing execution functions (#17)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "84f4b3dc8c3257bcccffa5788330a14ee8473b79",
+  "vulnerable_commit": "7e58e9993255ebf3e238b9330502d77da96249e3",
+  "subject": "fix: [spearbit-38] ERC-1271 signature validation with EOA owners of contract owners of MSCA (#15)"
+ },
+ {
+  "project": "Alchemy Modular Account",
+  "repo": "modular-account",
+  "fixed_commit": "7e58e9993255ebf3e238b9330502d77da96249e3",
+  "vulnerable_commit": "b14e0018dd30ac1d792602dd512adef969901f5c",
+  "subject": "fix: [spearbit-76] Session key data storage collision (#14)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "e9cf9691694aa1bd5bcdb9e7aa8c1323aaa184ea",
+  "vulnerable_commit": "a142f38d4a3e52a1d48860a8cebda2903445346b",
+  "subject": "fix (#29)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "a142f38d4a3e52a1d48860a8cebda2903445346b",
+  "vulnerable_commit": "17ca822d102b344bf079480f031b1776e6117493",
+  "subject": "fix (#28)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "17ca822d102b344bf079480f031b1776e6117493",
+  "vulnerable_commit": "02f946e1f32149b4a36f6a01a9fb5fa9b1aab5b2",
+  "subject": "fix (#27)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "02f946e1f32149b4a36f6a01a9fb5fa9b1aab5b2",
+  "vulnerable_commit": "3d0b216988b47f079d01b8fe29d77b158e27c891",
+  "subject": "fix (#26)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "3d0b216988b47f079d01b8fe29d77b158e27c891",
+  "vulnerable_commit": "95d6931ab52fe3aa25ca0d3f2beec7c1bc9e2b69",
+  "subject": "fix (#25)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "95d6931ab52fe3aa25ca0d3f2beec7c1bc9e2b69",
+  "vulnerable_commit": "8c0d8e658ace44c0474df598048190dbf9ae1f2d",
+  "subject": "fix (#24)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "8c0d8e658ace44c0474df598048190dbf9ae1f2d",
+  "vulnerable_commit": "9ac5b972d81ba54a82ea18d636079b4ae6491111",
+  "subject": "fix (#23)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "9ac5b972d81ba54a82ea18d636079b4ae6491111",
+  "vulnerable_commit": "81c100f0f6e96e0e8b5ab00a489970f09a410943",
+  "subject": "Fix [L-02], [N-04], and [N-05] (#22)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "56383940a6766f58ea5d8d25d305c90cf9bbd402",
+  "vulnerable_commit": "8e37933ea0125352d89659cb623a959071bf879e",
+  "subject": "fix m01 (#17)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "d22bec901d04c9c81de9d1a24013fe253a5bc62f",
+  "vulnerable_commit": "9ead745ebc37aaa407bc1d5e427988011ccc7ab1",
+  "subject": "added mumbai support, fixed goerli addresses"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "161c75b7a200091fe85a4bbcfdb27ff89fd3b1a0",
+  "vulnerable_commit": "fc6b10bca281f2de3641beabdf92cf831a9c2ab3",
+  "subject": "fix: change metadatahash setting location"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "7ee9d13e9f269a42d38593e3f18f77788382f54a",
+  "vulnerable_commit": "75bafc601e1d338b465552cf0a349ba66c877472",
+  "subject": "fix: remove metadata hash from bytecode"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "75bafc601e1d338b465552cf0a349ba66c877472",
+  "vulnerable_commit": "1640653af0c777c5a376802b5e7755e86037e6f1",
+  "subject": "fix erc20 type"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "30c7ee0f15b79a398373731dda92067b9c9a1374",
+  "vulnerable_commit": "cab9a94736a811029557137f0d718e0c1a8f5c30",
+  "subject": "fix : changed constants for arbitrum and avax (#7)"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "e07d099e3b36a1efd6108f4ca9f56ffd3672a4cc",
+  "vulnerable_commit": "7e000932495e4e9119cb3c327fd70e4307d6fc84",
+  "subject": "fix : Chainlink stale checks and using 2 oracles to calculate the price"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "7e000932495e4e9119cb3c327fd70e4307d6fc84",
+  "vulnerable_commit": "fe91dde571d2eafc74a8d5c9090848fa8ec513fa",
+  "subject": "fix : non 6-decimal token support by handling decimals on tokenAmount calculation"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "bbb7b5b5161723f4cc8ab98c543e4eab93bb683b",
+  "vulnerable_commit": "24e8830dcb5cb2084928526509a90b14f306dece",
+  "subject": "fix : threshold bound for max 1e6"
+ },
+ {
+  "project": "Pimlico ERC20 Paymaster",
+  "repo": "erc20-paymaster",
+  "fixed_commit": "e23f2c230f4ae44ed3fb2029230838a00434f0f0",
+  "vulnerable_commit": "c8a03329d8ce960842894f42e5751483f39c9040",
+  "subject": "fix for length & mask, pricemarkup requirement check"
+ }
+]

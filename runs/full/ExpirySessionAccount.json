@@ -1,0 +1,47 @@
+{
+  "contract_name": "ExpirySessionAccount",
+  "source_path": "corpus/d1_contracts/ExpirySessionAccount.sol",
+  "protocol_version": "0.7",
+  "roles": [
+    "Account"
+  ],
+  "mechanisms": [
+    "delegated_key_set",
+    "entrypoint_digest",
+    "time_bound",
+    "policy_map"
+  ],
+  "retrieved_chunk_count": 9,
+  "obligations_queried": [
+    "SES-004",
+    "DIG-003",
+    "SIG-003",
+    "PRE-002",
+    "WEB-005"
+  ],
+  "synthesis_error": null,
+  "properties": [
+    {
+      "property_id": "PROP-SES-004",
+      "obligation_id": "SES-004",
+      "template_type": "SESSION",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    },
+    {
+      "property_id": "PROP-SIG-003",
+      "obligation_id": "SIG-003",
+      "template_type": "AUTH",
+      "binding_status": "GROUNDING_DROPPED",
+      "backend": null,
+      "outcome": "UNVALIDATABLE",
+      "artifact_path": null,
+      "wall_clock_s": 0.0
+    }
+  ],
+  "wall_clock_s": 9.394,
+  "config": "full"
+}
