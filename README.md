@@ -50,11 +50,11 @@ flowchart TD
 
 ### 2. Environment Setup
 
-Clone the repository and install dependencies:
+Clone the repository (with pinned Solidity submodules) and install dependencies:
 
 ```bash
-# Clone repository
-git clone https://github.com/VIVEK3764/SpecGuard-AA.git
+# Clone repository with submodules (forge-std, account-abstraction, openzeppelin-contracts)
+git clone --recursive https://github.com/VIVEK3764/SpecGuard-AA.git
 cd SpecGuard-AA
 
 # Create and activate virtual environment
@@ -67,6 +67,14 @@ source venv/bin/activate
 # Install Python package in editable mode with dependencies
 pip install -e .
 ```
+
+#### Pinned Solidity Submodules (`lib/`)
+
+| Submodule Path | Upstream Repository | Version / Tag | Pinned Commit |
+|---|---|---|---|
+| `lib/forge-std` | `foundry-rs/forge-std` | `v1.16.2-4-gc179529` | `c179529c064588ede54a0661ec3cc98219460d07` |
+| `lib/account-abstraction` | `eth-infinitism/account-abstraction` | `v0.7.0` | `7af70c8993a6f42973f520ae0752386a5032abe7` |
+| `lib/openzeppelin-contracts` | `OpenZeppelin/openzeppelin-contracts` | `v5.0.2` | `dbb6104ce834628e473d2173bbc9d47f81a9eec3` |
 
 ### 3. API Key Configuration
 
